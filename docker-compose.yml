@@ -1,0 +1,140 @@
+name: tex
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tex}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tex}
+      POSTGRES_DB: ${POSTGRES_DB:-tex}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  identity:
+    build:
+      context: ./services
+      dockerfile: Identity/Identity.Api/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      DB_CONNECTION: Host=postgres;Port=5432;Database=${POSTGRES_DB:-tex};Username=${POSTGRES_USER:-tex};Password=${POSTGRES_PASSWORD:-tex}
+      JWT_KEY: ${JWT_KEY:-tex-development-only-jwt-key-change-in-production-0123456789}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-tex-development-only-internal-token}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ports:
+      - "127.0.0.1:8081:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  user:
+    build:
+      context: ./services
+      dockerfile: User/User.Api/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      DB_CONNECTION: Host=postgres;Port=5432;Database=${POSTGRES_DB:-tex};Username=${POSTGRES_USER:-tex};Password=${POSTGRES_PASSWORD:-tex}
+      JWT_KEY: ${JWT_KEY:-tex-development-only-jwt-key-change-in-production-0123456789}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+    ports:
+      - "127.0.0.1:8082:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  wallet:
+    build:
+      context: ./services
+      dockerfile: Wallet/Wallet.Api/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      DB_CONNECTION: Host=postgres;Port=5432;Database=${POSTGRES_DB:-tex};Username=${POSTGRES_USER:-tex};Password=${POSTGRES_PASSWORD:-tex}
+      JWT_KEY: ${JWT_KEY:-tex-development-only-jwt-key-change-in-production-0123456789}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-tex-development-only-internal-token}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      DEMO_BALANCES: "true"
+    ports:
+      - "127.0.0.1:8083:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  matching-engine:
+    build: ./matching-engine
+    restart: unless-stopped
+    environment:
+      ENGINE_ADDR: ":8091"
+      ENGINE_DATA_DIR: /app/data
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-tex-development-only-internal-token}
+    volumes:
+      - engine-data:/app/data
+    ports:
+      - "127.0.0.1:8091:8091"
+
+  trading-order:
+    build:
+      context: ./services
+      dockerfile: Trading/Trading.Api/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      DB_CONNECTION: Host=postgres;Port=5432;Database=${POSTGRES_DB:-tex};Username=${POSTGRES_USER:-tex};Password=${POSTGRES_PASSWORD:-tex}
+      JWT_KEY: ${JWT_KEY:-tex-development-only-jwt-key-change-in-production-0123456789}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-tex-development-only-internal-token}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      WALLET_URL: http://wallet:8080
+      MATCHING_ENGINE_URL: http://matching-engine:8091
+      MARKET_DATA_URL: http://market-collector:8090
+    ports:
+      - "127.0.0.1:8084:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      wallet:
+        condition: service_started
+      matching-engine:
+        condition: service_started
+
+  market-collector:
+    build: ./market-collector
+    restart: unless-stopped
+    environment:
+      MC_PROVIDER: ${MC_PROVIDER:-bybit}
+      MC_SINKS: ${MC_SINKS:-postgres}
+      MC_DATABASE_URL: postgres://${POSTGRES_USER:-tex}:${POSTGRES_PASSWORD:-tex}@postgres:5432/market?sslmode=disable
+      MC_PAIRS_FILE: /app/config/pairs.txt
+      MC_CANDLE_INTERVALS: ${MC_CANDLE_INTERVALS:-1m,5m,15m,1h}
+      MC_WS_ADDR: ":8090"
+      MC_PROXY: direct
+      MC_POLL: 5s
+      MC_BYBIT_WS_ENABLED: "true"
+      MC_DEPTH: "50"
+      MC_TRADES: "100"
+      MC_CANDLES: "300"
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ./market-collector/config:/app/config:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  engine-data:

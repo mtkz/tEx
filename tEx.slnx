@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/services/">
+    <Project Path="services/Shared/Shared.csproj" />
+  </Folder>
+  <Folder Name="/services/Identity/">
+    <Project Path="services/Identity/Identity.Api/Identity.Api.csproj" />
+  </Folder>
+  <Folder Name="/services/Trading/">
+    <Project Path="services/Trading/Trading.Api/Trading.Api.csproj" />
+  </Folder>
+  <Folder Name="/services/User/">
+    <Project Path="services/User/User.Api/User.Api.csproj" />
+  </Folder>
+  <Folder Name="/services/Wallet/">
+    <Project Path="services/Wallet/Wallet.Api/Wallet.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Wallet.Tests/Wallet.Tests.csproj" />
+  </Folder>
+</Solution>

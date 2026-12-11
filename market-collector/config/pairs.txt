@@ -1,0 +1,13 @@
+# Pair allowlist. The collector asks only for the pairs in this file.
+# Add or remove one pair per line; the file is reloaded every cycle,
+# so no restart is needed.
+#
+# Examples:
+#   btc/usdt
+#   eth/usdt
+#   sol/usdt
+
+btc/usdt
+eth/btc
+eth/usdt
+

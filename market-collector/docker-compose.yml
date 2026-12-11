@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-market}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-market}
+      POSTGRES_DB: ${POSTGRES_DB:-market}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  collector:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      MC_PROVIDER: ${MC_PROVIDER:-bybit}
+      MC_SINKS: ${MC_SINKS:-postgres}
+      MC_DATABASE_URL: postgres://${POSTGRES_USER:-market}:${POSTGRES_PASSWORD:-market}@postgres:5432/${POSTGRES_DB:-market}?sslmode=disable
+      MC_PAIRS_FILE: /app/config/pairs.txt
+      MC_CANDLE_INTERVALS: ${MC_CANDLE_INTERVALS:-1m,5m,15m,1h}
+      MC_WS_ADDR: ":8090"
+      MC_PROXY: ${MC_PROXY:-direct}
+      MC_POLL: ${MC_POLL:-5s}
+      MC_BYBIT_WS_ENABLED: ${MC_BYBIT_WS_ENABLED:-true}
+      MC_BYBIT_WS_URL: ${MC_BYBIT_WS_URL:-wss://stream.bybit.com/v5/public/spot}
+      MC_BYBIT_ORDERBOOK_DEPTH: ${MC_BYBIT_ORDERBOOK_DEPTH:-50}
+      MC_BYBIT_RECONNECT_MIN: ${MC_BYBIT_RECONNECT_MIN:-1s}
+      MC_BYBIT_RECONNECT_MAX: ${MC_BYBIT_RECONNECT_MAX:-30s}
+      MC_BYBIT_PING_INTERVAL: ${MC_BYBIT_PING_INTERVAL:-20s}
+      MC_BYBIT_STALE_AFTER: ${MC_BYBIT_STALE_AFTER:-30s}
+      MC_BOOK_SNAPSHOT: ${MC_BOOK_SNAPSHOT:-10s}
+      MC_DEPTH: ${MC_DEPTH:-50}
+      MC_TRADES: ${MC_TRADES:-100}
+      MC_CANDLES: ${MC_CANDLES:-300}
+    ports:
+      - "${WS_PORT:-8090}:8090"
+    volumes:
+      - ./config:/app/config:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:

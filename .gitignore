@@ -1,0 +1,15 @@
+# Secrets
+.env
+**/.env
+!**/.env.example
+
+# .NET
+**/bin/
+**/obj/
+
+# Node
+web/node_modules/
+web/dist/
+
+# Engine state
+matching-engine/data/

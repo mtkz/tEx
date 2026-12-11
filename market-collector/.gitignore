@@ -1,0 +1,4 @@
+.env
+market-collector
+data/
+*.log
