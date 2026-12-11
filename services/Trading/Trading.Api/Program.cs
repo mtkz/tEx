@@ -1,37 +1,38 @@
 using Microsoft.EntityFrameworkCore;
 using Tex.Shared;
-using Tex.Trading.Data;
-using Tex.Trading.Realtime;
-using Tex.Trading.Services;
+using Tex.Trading.Application;
+using Tex.Trading.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
 
 builder.Services.AddDbContext<TradingDbContext>(options => options.UseNpgsql(DatabaseConfig.Read(config)));
+builder.Services.AddScoped<ITradingDbContext>(provider => provider.GetRequiredService<TradingDbContext>());
 builder.Services.AddTexAuth(config);
 
 var internalOptions = InternalOptions.Load(config);
 builder.Services.AddSingleton(internalOptions);
 
-builder.Services.AddHttpClient<MatchingEngineClient>(http =>
+builder.Services.AddHttpClient<IMatchingEngineClient, MatchingEngineClient>(http =>
 {
     http.BaseAddress = new Uri(config["MATCHING_ENGINE_URL"] ?? "http://127.0.0.1:8091");
     http.Timeout = TimeSpan.FromSeconds(5);
     http.DefaultRequestHeaders.Add(InternalAuth.HeaderName, internalOptions.Token);
 });
-builder.Services.AddHttpClient<WalletClient>(http =>
+builder.Services.AddHttpClient<IWalletClient, WalletClient>(http =>
 {
     http.BaseAddress = new Uri(config["WALLET_URL"] ?? "http://127.0.0.1:8083");
     http.Timeout = TimeSpan.FromSeconds(5);
     http.DefaultRequestHeaders.Add(InternalAuth.HeaderName, internalOptions.Token);
 });
-builder.Services.AddHttpClient<MarketDataClient>(http =>
+builder.Services.AddHttpClient<IMarketDataClient, MarketDataClient>(http =>
 {
     http.BaseAddress = new Uri(config["MARKET_DATA_URL"] ?? "http://127.0.0.1:8090");
     http.Timeout = TimeSpan.FromSeconds(3);
 });
 
 builder.Services.AddSingleton<AccountHub>();
+builder.Services.AddSingleton<IAccountNotifier>(provider => provider.GetRequiredService<AccountHub>());
 builder.Services.AddScoped<OrderService>();
 builder.Services.AddScoped<OrderProcessor>();
 builder.Services.AddHostedService<OutboxWorker>();
@@ -72,7 +73,7 @@ app.MapOpenApi();
 
 app.MapGet("/api/v1/markets", async (OrderService service, CancellationToken ct) => Results.Ok(await service.MarketsAsync(ct)));
 
-app.MapGet("/api/v1/orderbook/{symbol}", async (string symbol, HttpRequest request, MatchingEngineClient engine, CancellationToken ct) =>
+app.MapGet("/api/v1/orderbook/{symbol}", async (string symbol, HttpRequest request, IMatchingEngineClient engine, CancellationToken ct) =>
 {
     var depth = int.TryParse(request.Query["depth"], out var parsed) ? Math.Clamp(parsed, 1, 100) : 20;
     try

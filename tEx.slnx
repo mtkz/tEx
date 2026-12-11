@@ -4,15 +4,27 @@
   </Folder>
   <Folder Name="/services/Identity/">
     <Project Path="services/Identity/Identity.Api/Identity.Api.csproj" />
+    <Project Path="services/Identity/Identity.Application/Identity.Application.csproj" />
+    <Project Path="services/Identity/Identity.Domain/Identity.Domain.csproj" />
+    <Project Path="services/Identity/Identity.Infrastructure/Identity.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/services/Trading/">
     <Project Path="services/Trading/Trading.Api/Trading.Api.csproj" />
+    <Project Path="services/Trading/Trading.Application/Trading.Application.csproj" />
+    <Project Path="services/Trading/Trading.Domain/Trading.Domain.csproj" />
+    <Project Path="services/Trading/Trading.Infrastructure/Trading.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/services/User/">
     <Project Path="services/User/User.Api/User.Api.csproj" />
+    <Project Path="services/User/User.Application/User.Application.csproj" />
+    <Project Path="services/User/User.Domain/User.Domain.csproj" />
+    <Project Path="services/User/User.Infrastructure/User.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/services/Wallet/">
     <Project Path="services/Wallet/Wallet.Api/Wallet.Api.csproj" />
+    <Project Path="services/Wallet/Wallet.Application/Wallet.Application.csproj" />
+    <Project Path="services/Wallet/Wallet.Domain/Wallet.Domain.csproj" />
+    <Project Path="services/Wallet/Wallet.Infrastructure/Wallet.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Wallet.Tests/Wallet.Tests.csproj" />

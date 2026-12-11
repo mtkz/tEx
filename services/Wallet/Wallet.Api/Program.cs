@@ -1,12 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using Tex.Shared;
-using Tex.Wallet.Data;
-using Tex.Wallet.Services;
+using Tex.Wallet.Application;
+using Tex.Wallet.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
 
 builder.Services.AddDbContext<WalletDbContext>(options => options.UseNpgsql(DatabaseConfig.Read(config)));
+builder.Services.AddScoped<IWalletDbContext>(provider => provider.GetRequiredService<WalletDbContext>());
 builder.Services.AddScoped<WalletService>();
 builder.Services.AddTexAuth(config);
 builder.Services.AddSingleton(InternalOptions.Load(config));

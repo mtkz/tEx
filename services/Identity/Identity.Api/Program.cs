@@ -1,7 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Tex.Identity.Auth;
-using Tex.Identity.Data;
+using Tex.Identity.Application;
+using Tex.Identity.Domain;
+using Tex.Identity.Infrastructure;
 using Tex.Shared;
 
 const string RefreshCookieName = "tex_refresh";
@@ -10,6 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
 
 builder.Services.AddDbContext<IdentityDbContext>(options => options.UseNpgsql(DatabaseConfig.Read(config)));
+builder.Services.AddScoped<IIdentityDbContext>(provider => provider.GetRequiredService<IdentityDbContext>());
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddSingleton<IPasswordHasher<UserAccount>, PasswordHasher<UserAccount>>();
 builder.Services.AddTexAuth(config);

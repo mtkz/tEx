@@ -12,10 +12,10 @@ tEx/
   matching-engine/             Go: internal price-time matching engine
   services/
     Shared/                    JWT auth, money helpers, API result helpers
-    Identity/Identity.Api/     ASP.NET Core: accounts, tokens
-    User/User.Api/             ASP.NET Core: profiles and settings
-    Wallet/Wallet.Api/         ASP.NET Core: balances, reservations, ledger
-    Trading/Trading.Api/       ASP.NET Core: orders, instruments, outbox, account socket
+    Identity/                  .NET: Domain, Application, Infrastructure, Api
+    User/                      .NET: Domain, Application, Infrastructure, Api
+    Wallet/                    .NET: Domain, Application, Infrastructure, Api
+    Trading/                   .NET: Domain, Application, Infrastructure, Api
   infrastructure/postgres/init/  creates the separate `market` database
   web/                         React + TypeScript + Vite exchange UI
   tests/Wallet.Tests/          xUnit wallet/ledger invariant tests
@@ -37,6 +37,19 @@ tEx/
 
 Each .NET service owns its schema. No service writes to another service's
 tables; they call each other over internal HTTP with `INTERNAL_TOKEN`.
+
+Every .NET service uses the same four projects:
+
+| Project | Holds | May reference |
+| --- | --- | --- |
+| `*.Domain` | entities, value rules, ledger entry factory | nothing |
+| `*.Application` | use cases, DTOs, repository interfaces, domain exceptions | Domain, Shared |
+| `*.Infrastructure` | EF Core context, mappings, migrations, HTTP clients, workers | Application, Domain |
+| `*.Api` | minimal endpoints, CORS, auth wiring, error mapping | Application, Infrastructure |
+
+Dependency direction is one way only: Api -> Application -> Domain. Infrastructure
+implements the interfaces that Application declares, and nothing in Application
+knows EF Core details, HTTP clients or the API layer.
 
 ## 2. API endpoints
 

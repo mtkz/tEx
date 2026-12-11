@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Tex.User.Domain</RootNamespace>
+    <AssemblyName>Tex.User.Domain</AssemblyName>
+  </PropertyGroup>
+</Project>

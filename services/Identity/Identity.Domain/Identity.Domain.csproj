@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Tex.Identity.Domain</RootNamespace>
+    <AssemblyName>Tex.Identity.Domain</AssemblyName>
+  </PropertyGroup>
+</Project>
