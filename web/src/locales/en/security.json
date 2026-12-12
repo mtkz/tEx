@@ -1,0 +1,38 @@
+{
+    "googleAuthenticator": "Google Authenticator",
+    "twoFaLinkDes": "Google Authenticator is a dynamic password tool that works similar to SMS-based dynamic verification. Once linked, it generates a dynamic verification code every 30 seconds. The verification code can be used for secure authentication during logins, withdrawals, and modification of security settings.",
+    "twoFaChangeDes": "Google Authenticator is a dynamic password tool that works similar to SMS-based dynamic verification. Once linked, it generates a dynamic verification code every 30 seconds. The verification code can be used for secure authentication during logins, withdrawals, and modification of security settings.",
+    "twoFaUnbindDes": "Google Authenticator is a dynamic password tool used for secure two-factor authentication (2FA). Once 2FA is unbound from your account, no crypto or fiat withdrawals will be permitted for 24 hours as a security precaution. This helps protect your assets in the event of unauthorized changes to your security settings.",
+    "downloadAppStep": {
+        "title": "Find and install Google Authenticator app from your app store.",
+        "des": "Google Authenticator is a third-party independent authenticator by Google Inc. that provides further security for your account."
+    },
+    "secretKeyStepTitle": "Open the authenticator app, tap the “+” icon, and either scan the QR code or manually enter the provided key.",
+    "secretKey": "Secret key",
+    "enterKey": "Enter key",
+    "downloadApp": "Download app",
+    "twoFaFromTitle": "You will receive a 6-digit code that refreshes periodically.",
+    "googleAuthenticatorCode": "Google Authenticator Code",
+    "unbind": "Unbind",
+    "googleCodeInputDes": "Check/copy the code in authenticator app",
+    "linkEmailPageTitle": "Link Email Verification",
+    "changeEmailPageTitle": "Change Email Verification",
+    "linkPhonePageTitle": "Link Phone Verification",
+    "changePhonePageTitle": "Change Phone Verification",
+    "emailSuccess": {
+        "link": "Your email has linked",
+        "change": "Your email has changed"
+    },
+    "phoneSuccess": {
+        "link": "Your phone number has linked",
+        "change": "Your phone number has changed"
+    },
+    "twoFA": {
+        "link": "Two Factory authentication has enabled for you",
+        "change": "Two Factory authentication has changed",
+        "unbind": "Two Factory authentication has unbinded"
+    },
+    "changeLoginPasswordTitle": "Change Login Password",
+    "changeLoginPasswordAlert": "To ensure the security of your account, the withdrawal function connot be used within 24 hours after modifying or unbinding security items.",
+    "changePasswordSuccessMsg": "Your password has changed successfully"
+}

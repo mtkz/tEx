@@ -1,0 +1,101 @@
+{
+  "identiryVerificationSteps": {
+    "step-1": "Phone",
+    "step-2": "Information",
+    "step-3": "Verified"
+  },
+  "confirmPhoneNumber": "Confirm Phone Number",
+  "identityInformation": "Identity information",
+  "nationalIdPlaceholder": "Enter your ID",
+  "nationalIDNo": "National ID No.",
+  "phoneMatchNationalId": "The phone number must match the national ID No.",
+  "nationalIdMatchPhone": "The national ID No must match the phone number.",
+  "birthdayRequiredError": "Birthday is a required field",
+  "nationalIdRequiredError": "National ID is a required field",
+  "nationalIdLengthError": "National ID must be exactly 10 digits",
+  "verified": "Verified",
+  "removeCard": "Remove card",
+  "addBankAccount": "Add bank account",
+  "addBankInput": {
+    "label": "Card Number or iban(no IR)",
+    "placeholder": "Enter your card no. or iban",
+    "errors": {
+      "required": "Card number or iban is required",
+      "shebaLength": "Iban is not valid",
+      "cardNumberLength": "card number is not valid"
+    }
+  },
+  "addBankAccountSuccessMsg": "Your bank account added successfully",
+  "addBankAlert": "The bank account must belonged to national ID: {{nationalId}}",
+  "bankInformation": "Bank Information",
+  "remCardSuccessMsg": "Your card has been removed",
+  "identityVerifiedMsg": "Your identity verified successfully",
+  "identityBlockModal": {
+    "des": "Please verify your identity before proceeding.",
+    "cta": "Verify Now"
+  },
+  "blockModalTitle": "Action Needed",
+  "securityLevels": {
+    "low": "Low",
+    "mid": "Mid",
+    "high": "High"
+  },
+  "securityLevel": "Security Level",
+  "securityMsgs": {
+    "default": "We're checking your security level...",
+    "low": "Your account is partially protected. Enable {{missing1}} or {{missing2}} to strengthen your security.",
+    "mid": "Your account is well protected. For maximum security, consider enabling {{missing1}}.",
+    "high": "Excellent! All 2FA methods are enabled — your account has the highest level of protection."
+  },
+  "verifyNow": "Verify Now",
+  "unverified": "Unverified",
+  "birthday": "Birthday",
+  "joinDate": "Join date:",
+  "identityVerification": "Identity verification",
+  "userAccount": "User account",
+  "twoFaVerification": {
+    "label": "Google Authenticator Code",
+    "des": "Link your Google Authenticator to provide an extra layer of security when withdrawing funds or configuring your security settings."
+  },
+  "mobileVerification": {
+    "label": "Mobile Verification",
+    "des": "Link your mobile number to your account to receive verification codes via SMS for confirmations on withdrawal, password change, and security settings."
+  },
+  "emailVerification": {
+    "label": "Email Verification",
+    "des": "Link your email address to your account for login, password recovery and withdrawal confirmation."
+  },
+  "loginPass": {
+    "label": "Login Password",
+    "des": "Increase your password strength to enhance account security."
+  },
+  "advanceSetting": "Advance Setting",
+  "unbind": "Unbind",
+  "2fa": "2FA",
+  "twoFaBlockModal": {
+    "des": "Please enable two-factor authentication to continue.",
+    "cta": "Enable"
+  },
+  "enable": "Enable",
+  "change": "Change",
+  "enabled": "Enabled",
+  "disabled": "Disabled",
+  "loginHistory": "Login History",
+  "loginHistoryDescription": "View login and security activity history.",
+  "last-active": "Last Active",
+  "ip-address": "IP Address",
+  "user-agent": "User Agent",
+  "status": "Status",
+  "action": "Action",
+  "terminate": "Terminate",
+  "terminate-all": "Terminate All Sessions",
+  "revoke": "Revoke",
+  "active": "Active",
+  "expired": "Expired",
+  "referralSection": {
+    "title": "Referral",
+    "subtitle": "Up to <span1>{{percentage}}%</span1> commission rebate",
+    "referralCode": "Referral Code:",
+    "cta": "Share Code"
+  }
+}

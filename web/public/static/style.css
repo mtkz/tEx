@@ -1,0 +1,11 @@
+:root:not(.theme-dark) {
+  --tv-color-pane-background: white;
+  --tv-color-toolbar-divider-background: white;
+  --tv-color-popup-element-divider-background: white;
+}
+
+.theme-dark:root {
+  --tv-color-pane-background: transparent !important;
+  --tv-color-toolbar-divider-background: transparent !important;
+  --tv-color-popup-element-divider-background: transparent !important;
+}

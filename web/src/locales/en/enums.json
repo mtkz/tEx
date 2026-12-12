@@ -1,0 +1,20 @@
+{
+    "limit": "Limit",
+    "market": "Market",
+    "stop-limit": "Stop Limit",
+    "stop-market": "Stop Market",
+    "oco": "OCO",
+    "all": "All",
+    "sell": "Sell",
+    "buy": "Buy",
+    "filled": "Filled",
+    "open": "Open",
+    "canceled": "Canceled",
+    "partially_canceled": "Partially Canceled",
+    "maker": "Maker",
+    "taker": "Taker",
+    "bank": "Bank",
+    "internal": "Internal",
+    "pending": "Pending",
+    "succeeded": "Succeeded"
+}

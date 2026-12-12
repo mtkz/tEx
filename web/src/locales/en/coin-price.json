@@ -1,0 +1,34 @@
+{
+  "pageTitle": "{{coinName}} Price",
+  "coinPriceHistorySection": {
+    "title": "{{coinSymbol}} Price History",
+    "timeRange": {
+      "today": "Today",
+      "open7": "7 Days",
+      "open30": "30 Days",
+      "open60": "60 Days",
+      "open90": "90 Days",
+      "open365": "365 Days"
+    }
+  },
+  "time": "Time",
+  "price": "Price",
+  "changes": "Changes",
+  "topGainers": "Top Gainers",
+  "topLosers": "Top Losers",
+  "topVolumes": "Top Volumes",
+  "youBuy": "You Buy",
+  "youSpend": "You Spend",
+  "contentSection": {
+    "pageTitle": "About {{coin}}"
+  },
+  "chartViewSection": {
+    "timeFrames": {
+      "day_1": "1D",
+      "day_7": "7D",
+      "month_1": "1M",
+      "month_3": "3M",
+      "year_1": "1Y"
+    }
+  }
+}

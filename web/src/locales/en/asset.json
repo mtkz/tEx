@@ -1,0 +1,46 @@
+{
+  "depositOptions": {
+    "onChain": {
+      "title": "On-Chain Deposit",
+      "des": "Transfer crypto by wallets or other platforms"
+    },
+    "direct": {
+      "title": "Direct Debit",
+      "des": "One-click payment"
+    },
+    "account": {
+      "title": "Account-to-Account Deposit",
+      "des": "Deposit from account to account"
+    },
+    "card": {
+      "title": "Card-to-Card Deposit",
+      "des": "Easy payment with Bank card"
+    },
+    "verified": {
+      "title": "Verified Deposit",
+      "des": "Deposit via Paya"
+    }
+  },
+  "orderTypes": {
+    "open": "Open orders",
+    "order": "Order history",
+    "trade": "Trade history",
+    "convert": "Convert history"
+  },
+  "walletRoutes": {
+    "overview": "Overview",
+    "spot": "Spot",
+    "walletsHistory": "Wallets history"
+  },
+  "withdrawalOptions": {
+    "crypto": {
+      "title": "Crypto withdrawal",
+      "des": "Transfer crypto to wallets or other exchanges."
+    },
+    "fiat": {
+      "title": "Toman withdrawal",
+      "des": "Withdraw Toman with just a few clicks."
+    }
+  },
+  "assetsOverview": "Assets Overview"
+}

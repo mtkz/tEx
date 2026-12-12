@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Tex.Trading.Application;
+using Tex.Trading.Domain;
 
 namespace Tex.Trading.Infrastructure;
 
@@ -68,7 +69,7 @@ public sealed class SettlementWorker(IServiceScopeFactory scopes, ILogger<Settle
 
                 var closed = await db.Orders
                     .Where(o => o.ReservationReleasedAt == null &&
-                                (o.Status == "FILLED" || o.Status == "CANCELLED" || o.Status == "REJECTED"))
+                                (o.Status == OrderStatus.Filled || o.Status == OrderStatus.Cancelled || o.Status == OrderStatus.Rejected))
                     .OrderBy(o => o.UpdatedAt)
                     .Take(20)
                     .Select(o => o.Id)

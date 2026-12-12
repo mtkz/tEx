@@ -1,0 +1,78 @@
+{
+    "address": {
+        "label": "Address",
+        "placeholder": "Type or long press to paste"
+    },
+    "remarkInput": {
+        "label": "Remarks (optional)",
+        "placeholder": "Personal withdrawal"
+    },
+    "uid": {
+        "label": "UID",
+        "placeholder": "Recipient UID"
+    },
+    "withdrawAmount": {
+        "label": "Withdraw Amount",
+        "placeholder-address": "Min: {{amount}}",
+        "placeholder-internal": "Please enter the quntity",
+        "des": "<text>{{text}}:</text> <amount>{{amount}}</amount> <symbol>{{symbol}}</symbol>"
+    },
+    "networkFee": "Network fee",
+    "receivedAmount": "Received amount",
+    "withdrawTo": "Withdraw To",
+    "accountEquity": "{{symbol}} Account equity",
+    "minWithdrawalAmount": "Min withdrawal amount",
+    "withdrawalFee": "Withdrawal fee",
+    "transferNetwork": "Transfer Network",
+    "all": "All",
+    "withdrawalDetails": "Withdrawal Details",
+    "withdrawAddressAlert": {
+        "no-1": "This address has not been saved in withdrawal address list.",
+        "no-2": "Please make sure to verify the accuracy of the withdrawal address and transfer network to prevent the loss of your assets."
+    },
+    "recipient": "Recipient",
+    "withdrawInternalAlert": {
+        "no-1": "This contact has not been saved in Contact management.",
+        "no-2": "Please verify the recipientU+2019s details to prevent potential assets loss."
+    },
+    "remark": "Remark",
+    "withdrawSuccessToast": "Successful withdraw",
+    "avaliable": "Avaliable withdraw amount",
+    "withdrawalTip": "Withdrawal Tip",
+    "tips": {
+        "address": {
+            "tip-1": "Feeless trading and speedy arrival for withdrawals made to AnyTrade user addresses.",
+            "tip-2": "Please do not withdraw funds to an ICO address or for crowdfunding. AnyTrade will not be responsible for distributing any future tokens you may receive.",
+            "tip-3": "AnyTrade is currently processing all related business matters in response to the latest compliance rules launched by the Korean platforms. Please do not withdraw to Upbit or Coinone platforms until the process is completed, otherwise you may lose your assets."
+        },
+        "internal": {
+            "tip-1": "AnyTrade Transfer: Enjoy speedy transfers with 0 transaction fee to other AnyTrade users using email, mobile number or UID."
+        }
+    },
+    "withdrawFaq": {
+        "aq-1": {
+            "question": "How to withdraw on AnyTrade?",
+            "answer": "Make sure the network of the address you receive from AnyTrade matches the network your cryptocurrency is on and the one you intend to use for the transaction."
+        },
+        "aq-2": {
+            "question": "Haven't Received Withdrawal?",
+            "answer": "When withdrawing from a source other than AnyTrade, pay attention to the type and amount of cryptocurrency required for transaction fees. Usually, transferring crypto from software wallets requires the native token of that network to pay the transaction fee. For example, to transfer USDT on the TRON network, you need to have TRON in your personal wallet."
+        },
+        "aq-3": {
+            "question": "Withdrawn to the wrong address or filled in the wrong Memo/Tag?",
+            "answer": "Crypto transfer networks occasionally undergo updates, during which deposits on that network are temporarily disabled. Also, deposits for certain networks may be unavailable for a short time due to AnyTrade’s technical infrastructure improvements."
+        }
+    },
+    "balanceLowError": "Not enough balance",
+    "error": {
+        "currencyRequired": "Please select a currency",
+        "networkRequired": "Please select a network",
+        "addressRequired": "Address is required",
+        "uidRequired": "UID is required",
+        "memoRequired": "Memo is required",
+        "amountRequired": "Please enter an amount",
+        "balanceLow": "Not enough balance",
+        "minWithdraw": "Amount should be at least {{minAmount}}",
+        "addressValidate": "Address is not valid"
+    }
+}

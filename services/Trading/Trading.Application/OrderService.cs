@@ -16,8 +16,8 @@ public sealed class OrderService(
     ILogger<OrderService> logger)
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
-    private static readonly string[] OpenStatuses = ["PENDING", "OPEN", "PARTIALLY_FILLED"];
-    private static readonly string[] ClosedStatuses = ["FILLED", "CANCELLED", "REJECTED"];
+    private static readonly string[] OpenStatuses = [OrderStatus.Pending, OrderStatus.Open, OrderStatus.PartiallyFilled];
+    private static readonly string[] ClosedStatuses = [OrderStatus.Filled, OrderStatus.Cancelled, OrderStatus.Rejected];
 
     public async Task<OrderOutcome> PlaceAsync(Guid userId, PlaceOrderRequest request, CancellationToken ct)
     {
@@ -130,7 +130,7 @@ public sealed class OrderService(
             Quantity = quantity,
             FilledQuantity = 0m,
             RemainingQuantity = quantity,
-            Status = "PENDING",
+            Status = OrderStatus.Pending,
             ReservedAsset = reservedAsset,
             ReservedAmount = reservedAmount,
             CreatedAt = now,
@@ -179,7 +179,7 @@ public sealed class OrderService(
         }
 
         db.ChangeTracker.Clear();
-        var processed = await WaitForChangeAsync(order.Id, "PENDING", ct) ?? order;
+        var processed = await WaitForChangeAsync(order.Id, OrderStatus.Pending, ct) ?? order;
         return OrderOutcome.Ok(processed);
     }
 
@@ -187,7 +187,7 @@ public sealed class OrderService(
     {
         var order = await db.Orders.AsNoTracking().SingleOrDefaultAsync(o => o.Id == orderId && o.UserId == userId, ct);
         if (order is null) return OrderOutcome.Fail(404, "not_found", "Order not found");
-        if (order.Status is "FILLED" or "CANCELLED" or "REJECTED")
+        if (OrderStatus.IsTerminal(order.Status))
         {
             return OrderOutcome.Fail(409, "order_closed", $"This order is already {order.Status}");
         }
@@ -273,6 +273,11 @@ public sealed class OrderService(
                 quoteVolume24h = ticker?.QuoteVolume24h,
                 change24h = (string?)null,
                 marketTime = ticker?.Time,
+                description = instrument.Description,
+                websiteUrl = instrument.WebsiteUrl,
+                whitepaperUrl = instrument.WhitepaperUrl,
+                explorerUrl = instrument.ExplorerUrl,
+                twitterUrl = instrument.TwitterUrl,
             };
         }).ToList();
     }

@@ -1,0 +1,109 @@
+@import "../../styles/scrollbar_styles.css";
+@import "../../styles/spot_styles.css";
+@import "../../styles/table_styles.css";
+@import "../../styles/fontfaces.css";
+@import "../../styles/fa-fontfaces.css";
+@import "../../styles/dashboard-overview.css";
+@import "../../styles/coin-price_styles.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body,
+html {
+  height: 100%;
+}
+
+@layer base {
+  :root {
+    --my-background: #ffffff;
+    --my-foreground: #191d20;
+  }
+
+  .dark {
+    --my-background: #191d20;
+    --my-foreground: #ffffff;
+  }
+
+  body {
+    @apply font-roboto;
+  }
+
+  html:has(main.authLayout) {
+    @apply bg-primary;
+  }
+
+  html:has(main.marketLayout, main#homePage) {
+    @apply bg-white;
+  }
+
+  .dark:has(main.marketLayout, main#homePage) {
+    @apply bg-background; /* Dark mode background */
+  }
+
+  /* START: CONTAINERS */
+  .auth-container {
+    @apply mx-auto max-w-[1920px] w-full;
+  }
+
+  .protected-page-layout {
+    @apply pb-12 flex flex-col smDesktop:grid grid-cols-12 [&:has(.innerPage)]:block [&:has(.innerPage)>:first-child]:hidden first:[&>*]:col-span-2 last:[&>*]:col-start-3 last:[&>*]:col-span-10 smDesktop:gap-6 [&:has(.innerPage)]:container-innerPage last:[&>*]:pt-8 smDesktop:container-dashboard max-smDesktop:[&:has(.parentPage)>*]:last:container-dashboard
+  }
+
+  /* END: CONTAINERS */
+}
+
+html[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: embed;
+}
+
+html[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: embed;
+}
+
+.direction-rtl {
+  direction: rtl;
+}
+.direction-ltr {
+  direction: ltr;
+}
+
+@layer utilities {
+  input[aria-invalid="true"] {
+    @apply !text-default-foreground;
+  }
+  div[data-slot="input-wrapper"],
+  button[data-slot="trigger"] {
+    @apply border-divider;
+  }
+}
+
+/* GAPIFY: hide Gapify widget bubble if body has an element with class name 'no-gapify' */
+body:has(.no-gapify) .woot-widget-bubble.woot-elements--right {
+  display: none;
+}
+
+/*
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+} */

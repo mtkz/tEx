@@ -1,0 +1,47 @@
+@layer utilities {
+  .grid-layout-overview-desktop {
+    display: grid;
+    grid-template-areas:
+      "balance balance"
+      "trend recent-transactions"
+      "asset-list asset-list";
+
+    grid-template-rows:
+      127px
+      388px
+      800px;
+
+    grid-template-columns: 6fr 4fr;
+    gap: 16px;
+  }
+
+  .grid-layout-overview-tablet {
+    display: grid;
+    grid-template-areas:
+      "balance"
+      "trend"
+      "recent-transactions"
+      "asset-list";
+
+    grid-template-rows:
+      127px
+      287px
+      188px
+      266px;
+
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .area-balance {
+    grid-area: balance;
+  }
+  .area-recent-transactions {
+    grid-area: recent-transactions;
+  }
+  .area-trend {
+    grid-area: trend;
+  }
+  .area-asset-list {
+    grid-area: asset-list;
+  }
+}

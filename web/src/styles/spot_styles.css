@@ -1,0 +1,110 @@
+@layer utilities {
+  .grid-layout-spot-desktop {
+    display: grid;
+    grid-template-areas:
+      "left subHeader subHeader marketTicker right"
+      "left orderbook chart marketTicker right"
+      "left orderbook chart trades right"
+      "left orderbook orderform trades right"
+      "left orderbook orderform trades right"
+      "left basictable basictable basictable right"
+      "footer footer footer footer footer";
+
+    grid-template-rows:
+      60px
+      360px
+      160px
+      minmax(169px, 1fr)
+      minmax(146px, auto)
+      460px
+      24px;
+    grid-template-columns:
+      1fr
+      minmax(253px, 320px)
+      minmax(510px, 880px)
+      minmax(253px, 320px)
+      1fr;
+    gap: 0.25rem; /* 12px gap */
+  }
+
+  .grid-layout-spot-tablet {
+    display: grid;
+    grid-template-areas:
+      "subHeader subHeader subHeader"
+      "chart chart orderform"
+      "chart chart orderform"
+      "trades orderbook orderform"
+      "trades orderbook orderform"
+      "basictable basictable basictable"
+      "footer footer footer";
+
+    grid-template-columns:
+      minmax(200px, 1fr) /* Chart / Orderbook / Basictable */
+      minmax(240px, 1fr) /* Shared area (Chart + trades) */
+      minmax(280px, 1fr); /* Orderform column */
+
+    grid-template-rows:
+      60px /* subHeader */
+      200px /* chart / orderform */
+      200px /* chart / orderform */
+      150px /* orderbook / trades / orderform */
+      150px /* orderbook / trades / orderform */
+      400px /* basictable / orderform */
+      24px; /* footer */
+
+    gap: 0.25rem; /* 12px */
+  }
+
+  .grid-layout-spot-mobile {
+    display: grid;
+    grid-template-areas:
+      "subHeader"
+      "chart"
+      "chart"
+      "basictable"
+      "footer";
+
+    grid-template-columns: repeat(1, 1fr);
+
+    grid-template-rows:
+      56px /* subHeader */
+      200px /* chart / orderform */
+      200px /* chart / orderform */
+      400px /* orderbook / market / orderform */
+      24px; /* footer */
+
+    gap: 0.25rem; /* 12px */
+  }
+
+  .area-left {
+    grid-area: left;
+  }
+  .area-subHeader {
+    grid-area: subHeader;
+  }
+  .area-orderbook {
+    grid-area: orderbook;
+  }
+  .area-chart {
+    grid-area: chart;
+  }
+  .area-orderform {
+    grid-area: orderform;
+  }
+  .area-marketTicker {
+    grid-area: marketTicker;
+  }
+  .area-trades {
+    grid-area: trades;
+  }
+  /* .area-marketActivity { grid-area: marketActivity; } */
+  .area-basictable {
+    grid-area: basictable;
+  }
+  .area-right {
+    grid-area: right;
+  }
+  .area-footer {
+    grid-area: footer;
+  }
+}

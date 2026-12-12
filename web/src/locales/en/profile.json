@@ -1,0 +1,20 @@
+{
+    "editProfile": "Edit profile",
+    "setNickname": "Set nickname",
+    "nickname": "Nickname",
+    "nicknamePlaceholder": "Enter your nickname",
+    "location": "Location",
+    "iran": "Iran",
+    "gender": "Gender",
+    "genderPlaceholder": "Select your gender",
+    "male": "Male",
+    "female": "Female",
+    "bio": "Bio",
+    "bioPlaceholder": "Write something about yourself",
+    "birthday": "Birthday",
+    "savedMassage": "Saved successfully",
+    "accountInfo": "Account Info",
+    "joinDate": "Join date:",
+    "avatarSavedMassage": "Your avatar saved successfully",
+    "updateAvatar": "Update Avatar"
+}

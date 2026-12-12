@@ -1,0 +1,20 @@
+@layer utilities {
+  .stickyColumn {
+    @apply !sticky !left-0 z-10 !bg-gradient-to-r !from-default !via-80%  !via-default !to-default-300;
+  }
+  .sticky-header-1 {
+    @apply !sticky !left-0 z-30;
+  }
+
+  .sticky-header-2 {
+    @apply !sticky  z-30 !bg-gradient-to-r !from-content3 !via-90% !via-content3 !to-default-300;
+  }
+
+  .sticky-body-1 {
+    @apply !sticky !left-0 z-10 bg-desktop-default;
+  }
+
+  .sticky-body-2 {
+    @apply !sticky  z-10 !bg-gradient-to-r from-white dark:from-desktop-default !via-90% via-white dark:via-default-200 !to-default-50;
+  }
+}

@@ -46,7 +46,7 @@ public sealed class OrderProcessor(
     private async Task ProcessSubmitAsync(OutboxMessage message, CancellationToken ct)
     {
         var order = await db.Orders.SingleOrDefaultAsync(o => o.Id == message.OrderId, ct);
-        if (order is null || order.Status != "PENDING")
+        if (order is null || order.Status != OrderStatus.Pending)
         {
             message.ProcessedAt = DateTimeOffset.UtcNow;
             await db.SaveChangesAsync(ct);
@@ -64,7 +64,7 @@ public sealed class OrderProcessor(
         }
         catch (EngineRejectedException ex)
         {
-            order.Status = "REJECTED";
+            order.Status = OrderStatus.Rejected;
             order.RejectReason = Truncate(ex.Message, 256);
             order.UpdatedAt = DateTimeOffset.UtcNow;
             order.Version++;
@@ -90,7 +90,7 @@ public sealed class OrderProcessor(
             await db.SaveChangesAsync(ct);
             return;
         }
-        if (order.Status is "FILLED" or "CANCELLED" or "REJECTED")
+        if (OrderStatus.IsTerminal(order.Status))
         {
             message.ProcessedAt = DateTimeOffset.UtcNow;
             await db.SaveChangesAsync(ct);
@@ -103,16 +103,16 @@ public sealed class OrderProcessor(
             var result = await engine.CancelAsync(order.Id, ct);
             order.UpdatedAt = DateTimeOffset.UtcNow;
             order.Version++;
-            if (result.Status == "FILLED")
+            if (result.Status == OrderStatus.Filled)
             {
                 // It matched before the cancel reached the engine.
-                order.Status = "FILLED";
+                order.Status = OrderStatus.Filled;
                 order.FilledQuantity = ParseDecimal(result.FilledQuantity);
                 order.RemainingQuantity = ParseDecimal(result.RemainingQuantity);
             }
             else
             {
-                order.Status = "CANCELLED";
+                order.Status = OrderStatus.Cancelled;
                 order.CancelledAt = DateTimeOffset.UtcNow;
                 if (result.Status != "NOT_FOUND")
                 {
@@ -182,12 +182,12 @@ public sealed class OrderProcessor(
         {
             if (!byId.TryGetValue(id!.Value, out var order)) continue;
             // The engine is authoritative for execution state.
-            if (order.Status == "REJECTED") continue;
+            if (order.Status == OrderStatus.Rejected) continue;
             order.Status = state.Status;
             order.FilledQuantity = ParseDecimal(state.FilledQuantity);
             order.RemainingQuantity = ParseDecimal(state.RemainingQuantity);
             order.UpdatedAt = DateTimeOffset.UtcNow;
-            if (order.Status == "CANCELLED") order.CancelledAt = DateTimeOffset.UtcNow;
+            if (order.Status == OrderStatus.Cancelled) order.CancelledAt = DateTimeOffset.UtcNow;
             order.Version++;
         }
 
@@ -259,7 +259,7 @@ public sealed class OrderProcessor(
     {
         var order = await db.Orders.SingleOrDefaultAsync(o => o.Id == orderId, ct);
         if (order is null || order.ReservationReleasedAt is not null) return;
-        if (order.Status is not ("FILLED" or "CANCELLED" or "REJECTED")) return;
+        if (!OrderStatus.IsTerminal(order.Status)) return;
 
         var pending = await db.Executions.AnyAsync(
             e => (e.BuyOrderId == orderId || e.SellOrderId == orderId) && e.WalletAppliedAt == null, ct);

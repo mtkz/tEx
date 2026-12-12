@@ -1,0 +1,53 @@
+{
+  "heroGuestView": {
+    "title": "The <span1>Way</span1> Anyone <span2>Trades</span2> Effortlessly",
+    "subtitle": "AnyTrade lets you buy, sell, and exchange crypto on mobile, desktop, or web—without borders or limits.",
+    "inputPlaceholder": "Enter your mobile or email",
+    "cta": "Start Now"
+  },
+  "tickerSection": {
+    "title": "Markets",
+    "subtitle": "Review all Markets real-time"
+  },
+  "featuresSection": {
+    "title": "Trade Smarter with Powerful Features",
+    "subtitle": "AnyTrade gives you the tools to buy, sell, and manage crypto—securely and instantly—on any device. No borders. No limits. Just seamless crypto trading.",
+    "features": {
+      "feature-1": {
+        "title": "Instant Order Execution",
+        "description": "Buy or sell crypto in seconds with our lightning-fast matching engine."
+      },
+      "feature-2": {
+        "title": "Top-Tier Security",
+        "description": "Your funds are protected with 2FA, cold storage, and end-to-end encryption."
+      },
+      "feature-3": {
+        "title": "In-App Wallet",
+        "description": "Store, receive, and send crypto right from your app—no external wallet needed."
+      },
+      "feature-4": {
+        "title": "Low Trading Fees",
+        "description": "Trade more and keep more—our fees are some of the lowest in the industry."
+      }
+    }
+  },
+  "convertSection": {
+    "title": "Convert Your Assets Easy",
+    "subtitle": "If you’re new to cryptocurrency, AnyTrade’s Convert feature makes getting started simple. Just select your preferred cryptocurrency from a wide variety of options, place your order, and your purchase will be processed instantly — with the assets credited to your wallet right away.",
+    "cta": "Convert Assets"
+  },
+  "downloadOptionsSection": {
+    "title": "Download the AnyTrade cryptocurrency trading app",
+    "subtitle": "AnyTrade Cryptocurrency Trading App — a secure, high-performance, and professional platform with seamless registration and comprehensive trading tools for traders who want to trade anytime, anywhere."
+  },
+  "faq": "FAQ",
+  "livePriceSection": {
+    "title": "Live Crypto Prices",
+    "cta": "See All"
+  },
+  "heroVerifyView": {
+    "title": "Step further and <span1>verify</span1> your identity",
+    "subtitle": "To use AnyTrade features it is required to complete your identity verification.",
+    "cta": "Verify Now"
+  }
+}

@@ -68,14 +68,12 @@ public sealed class WalletService(IWalletDbContext db, IConfiguration config, IL
 
     public async Task<IReadOnlyList<BalanceView>> GetBalancesAsync(Guid userId, CancellationToken ct)
     {
-        await EnsureDemoAsync(userId, ct);
         var rows = await db.Balances.AsNoTracking().Where(b => b.UserId == userId).OrderBy(b => b.Asset).ToListAsync(ct);
         return rows.Select(ToView).ToList();
     }
 
     public async Task<BalanceView> GetBalanceAsync(Guid userId, string asset, CancellationToken ct)
     {
-        await EnsureDemoAsync(userId, ct);
         var code = asset.Trim().ToUpperInvariant();
         var row = await db.Balances.AsNoTracking().SingleOrDefaultAsync(b => b.UserId == userId && b.Asset == code, ct)
                   ?? throw new WalletException(404, "asset_not_found", $"No balance for {code}");

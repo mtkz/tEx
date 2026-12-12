@@ -105,6 +105,14 @@ internalApi.MapPost("/executions", async (ExecutionRequest request, HttpRequest 
     return Results.Ok(result);
 });
 
+internalApi.MapPost("/users/{userId:guid}/demo", async (Guid userId, HttpRequest http, WalletService service, CancellationToken ct) =>
+{
+    var guard = InternalAuth.Guard(http, internalOptions);
+    if (guard is not null) return guard;
+    await service.EnsureDemoAsync(userId, ct);
+    return Results.NoContent();
+});
+
 app.Run();
 
 static async Task MigrateAsync(WebApplication app)

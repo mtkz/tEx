@@ -1,0 +1,6 @@
+. "$(dirname -- "$0")/_/husky.sh"
+
+# public/static is ignored by lint-staged and pretty-quick
+
+npm run lint
+npm run lint-staged && npm run tsc --noEmit

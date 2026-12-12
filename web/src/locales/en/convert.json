@@ -1,0 +1,58 @@
+{
+    "convertSuccessfully": "Convert Successfully",
+    "convertedAmount": "Converted amount",
+    "conversionRate": "Conversion rate",
+    "spotAccount": "Spot account",
+    "paymentMethod": "Payment method",
+    "tradingFee": "Trading fee",
+    "goToAssets": "Go to assets",
+    "from": "From",
+    "to": "To",
+    "clickToSwap": "Click to swap",
+    "preview": "Preview",
+    "convertConfirmation": "Convert Confirmation",
+    "refreshingPrice": "Refreshing price",
+    "priceRefreshIn": "Price refresh in:",
+    "available": "Available",
+    "loginToAccount": "Login to account",
+    "maxFloatError": "The amount must not be greater than {{maximum}}",
+    "minBelowError": "The amount must be at least {{minimum}}.",
+    "faqs": [
+        {
+            "question": "What is the Convert feature?",
+            "answer": "The Convert feature allows you to instantly swap one cryptocurrency for another without using complex trading tools."
+        },
+        {
+            "question": "How is the conversion rate determined?",
+            "answer": "The conversion rate is calculated in real-time based on market conditions and may include a small spread."
+        },
+        {
+            "question": "Are there any fees for using Convert?",
+            "answer": "Yes, a small trading fee may apply. The fee will be shown before you confirm your transaction."
+        },
+        {
+            "question": "Which payment methods can I use?",
+            "answer": "You can convert using your Spot account balance. External payment methods are not supported."
+        },
+        {
+            "question": "Is there a minimum or maximum conversion amount?",
+            "answer": "Yes, each cryptocurrency has its own minimum and maximum limits. These will be displayed when you enter an amount."
+        },
+        {
+            "question": "How long does a conversion take?",
+            "answer": "Conversions are usually instant, but in rare cases may take a few minutes depending on network conditions."
+        },
+        {
+            "question": "Where can I see my converted funds?",
+            "answer": "After the transaction, your converted funds will appear directly in your Spot account."
+        }
+    ],
+    "convertFAQs": "Convert FAQs",
+    "balanceLowError": "Not enough balance",
+    "convertInputWrapper": {
+        "label": {
+            "from": "Consume",
+            "to": "Receive"
+        }
+    }
+}

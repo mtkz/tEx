@@ -1,0 +1,30 @@
+{
+  // Tell i18n Ally where translation files live
+  "i18n-ally.localesPaths": [
+    "src/locales"
+  ],
+
+  // Base language (source)
+  "i18n-ally.sourceLanguage": "en",
+
+  // List all languages your app supports
+  "i18n-ally.enabledLanguages": ["en", "fa"],
+
+  // The file extension(s) of your i18n files
+  "i18n-ally.localesExt": "json",
+
+  // Match i18next’s structure: src/locales/en/common.json, etc.
+  "i18n-ally.namespace": true,
+
+  // Framework mode (i18next)
+  "i18n-ally.framework": "i18next",
+
+  // If you use TypeScript or React, enable inline key detection
+  "i18n-ally.keystyle": "nested",
+
+  // Optional: enable auto key detection from t('key.path')
+  "i18n-ally.extract.autoDetect": true,
+
+  // Optional: enable showing untranslated keys in gray
+  "i18n-ally.displayLanguage": "en"
+}

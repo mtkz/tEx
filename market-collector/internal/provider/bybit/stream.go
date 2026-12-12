@@ -229,10 +229,19 @@ func (s *Stream) connect(ctx context.Context) error {
 	s.logger.Info("bybit websocket connected", "url", s.opts.URL, "symbols", s.symbols)
 
 	topics := s.topics()
-	if err := writeJSON(conn, map[string]any{"op": "subscribe", "args": topics}); err != nil {
-		return err
+	// Bybit rejects a subscribe frame whose args list is longer than 10,
+	// so split the topic list into chunks and subscribe to each chunk.
+	const maxArgsPerFrame = 10
+	for start := 0; start < len(topics); start += maxArgsPerFrame {
+		end := start + maxArgsPerFrame
+		if end > len(topics) {
+			end = len(topics)
+		}
+		if err := writeJSON(conn, map[string]any{"op": "subscribe", "args": topics[start:end]}); err != nil {
+			return err
+		}
 	}
-	s.logger.Info("bybit subscriptions sent", "topics", len(topics))
+	s.logger.Info("bybit subscriptions sent", "topics", len(topics), "frames", (len(topics)+maxArgsPerFrame-1)/maxArgsPerFrame)
 
 	// A new connection invalidates every book: the next message must be a
 	// snapshot, and REST fills the trade gap while the book is fresh again.

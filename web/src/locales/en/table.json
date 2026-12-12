@@ -1,0 +1,53 @@
+{
+  "status": "Status",
+  "market": "Trading pair",
+  "side": "Side",
+  "type": "Type",
+  "price": "Price",
+  "stop": "Trigger Conditions",
+  "quantity": "Quantity",
+  "total": "Total",
+  "hasTpsl": "TP/SL",
+  "finishedBase": "string",
+  "finishedQuote": "string",
+  "finishedFee": "Fee",
+  "filledPercentage": "Filled",
+  "createdAt": "Time",
+  "action": "Action",
+  "fee": "Fee",
+  "role": "Role",
+  "withdrawalStatus": "Withdrawal status",
+  "depositStatus": "Deposit status",
+  "networktype": "Network type",
+  "deleteOrder": {
+    "success": {
+      "single": "Your order has canceled",
+      "all": "All of Your orders have canceled"
+    }
+  },
+  "cancelAll": "Cancel all",
+  "time": "Time",
+  "consumeAmount": "Actual amount spent",
+  "receivedAmount": "Actual amount received",
+  "rate": "Conversion rate",
+  "orderId": "Order ID",
+  "succeed": "Succeed",
+  "review": "Review",
+  "amount": "Amount",
+  "network": "Network",
+  "address": "Address",
+  "hash": "Hash",
+  "details": "Details",
+  "crypto": "Crypto",
+  "iban": "Iban",
+  "startDate": "Start date",
+  "endDate": "End date",
+  "shortcutTimes": {
+    "1-day": "1 Day",
+    "3-day": "3 Days",
+    "1-week": "1 Week",
+    "1-month": "1 Month",
+    "time": "Time"
+  },
+  "currency": "Currency"
+}

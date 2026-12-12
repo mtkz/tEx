@@ -1,0 +1,34 @@
+{
+  "pageTitle": "قیمت {{coinName}}",
+  "coinPriceHistorySection": {
+    "title": "تاریخچه قیمت {{coinSymbol}}",
+    "timeRange": {
+      "today": "امروز",
+      "open7": "۷ روز",
+      "open30": "۳۰ روز",
+      "open60": "۶۰ روز",
+      "open90": "۹۰ روز",
+      "open365": "۳۶۵ روز"
+    }
+  },
+  "time": "زمان",
+  "price": "قیمت",
+  "changes": "تغییرات",
+  "topGainers": "پر سودها",
+  "topLosers": "پر ضررها",
+  "topVolumes": "پر حجم‌ها",
+  "youBuy": "می‌پردازم",
+  "youSpend": "دریافت می‌کنم",
+  "contentSection": {
+    "pageTitle": "درباره {{coin}}"
+  },
+  "chartViewSection": {
+    "timeFrames": {
+      "day_1": "یک روز",
+      "day_7": "دو روز",
+      "month_1": "یک ماه",
+      "month_3": "سه ماه",
+      "year_1": "یکسال"
+    }
+  }
+}

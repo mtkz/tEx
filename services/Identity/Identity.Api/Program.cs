@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.RateLimiting;
+using System.Threading.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Tex.Identity.Application;
 using Tex.Identity.Domain;
@@ -23,8 +25,24 @@ var origins = (config["CORS_ORIGINS"] ?? "http://localhost:5173,http://127.0.0.1
 builder.Services.AddCors(options => options.AddPolicy("web", policy =>
     policy.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
 
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("auth", context =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 60,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0,
+                AutoReplenishment = true,
+            }));
+});
+
 var app = builder.Build();
 app.UseCors("web");
+app.UseRateLimiter();
 
 // Credentialed auth calls must come from a known origin (CSRF defence in depth;
 // the refresh cookie is also SameSite=Lax and HttpOnly).
@@ -54,9 +72,9 @@ app.MapGet("/healthz", async (IdentityDbContext db, CancellationToken ct) =>
 
 app.MapOpenApi();
 
-var auth = app.MapGroup("/api/v1/auth");
+var auth = app.MapGroup("/api/v1/auth").RequireRateLimiting("auth");
 
-auth.MapPost("/register", async (RegisterRequest request, HttpContext http, AuthService service, TokenSettings tokens, CancellationToken ct) =>
+auth.MapPost("/register", async (RegisterRequest request, HttpContext http, AuthService service, TokenSettings tokens, InternalOptions internalOptions, CancellationToken ct) =>
 {
     if (request.Password != request.ConfirmPassword)
     {
@@ -67,6 +85,21 @@ auth.MapPost("/register", async (RegisterRequest request, HttpContext http, Auth
     if (user is null) return ApiResults.BadRequest("registration_failed", error ?? "Registration failed");
 
     var account = await FindAsync(http.RequestServices, user.Id, ct);
+
+    // Seed development test balances outside of any GET, so reads stay read-only.
+    try
+    {
+        var walletUrl = (config["WALLET_URL"] ?? "http://127.0.0.1:8083").TrimEnd('/');
+        using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
+        client.DefaultRequestHeaders.Add(InternalAuth.HeaderName, internalOptions.Token);
+        await client.PostAsync($"{walletUrl}/internal/users/{user.Id}/demo", null, ct);
+    }
+    catch (Exception ex)
+    {
+        var logger = http.RequestServices.GetRequiredService<ILogger<Program>>();
+        logger.LogWarning("could not seed demo balances for {UserId}: {Message}", user.Id, ex.Message);
+    }
+
     var session = await service.IssueSessionAsync(account!, http.Request.Headers.UserAgent.ToString(), http.Connection.RemoteIpAddress?.ToString(), ct);
     if (session.Session is null) return ApiResults.Error(500, "session_failed", session.Error ?? "Could not create a session");
     SetRefreshCookie(http, config, session.Cookie!);

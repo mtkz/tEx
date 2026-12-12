@@ -1,0 +1,36 @@
+{
+    "depositAddress": "Deposit Address",
+    "memoAddress": "Memo Address",
+    "minimumDepositAmount": "Minimum deposit amount",
+    "depositAccount": "Deposit account",
+    "creditedSuccessfully": "Credited successfully",
+    "confirmations": "confirmations(s)",
+    "networkConfirmations": "Network confirmations(s)",
+    "expectedArrival": "Expected arrival",
+    "depositCrediting": "Deposit crediting",
+    "tips": {
+        "tip-1": "Anytrade does not support users receiving airdrops. To avoid potential asset loss, please do not use your Anytrade deposit address to receive airdrops or as a mining address.",
+        "tip-2": "This address only supports deposit of {{crypto}} assets. Do not deposit other assets to this address as the assets will not be credited or recoverable.",
+        "tip-3": "Please note: If the single deposit amount is less than the minimum deposit amount, it will not be credited. The platform will not be liable for any loss of assets resulting from this. Thank you for your understanding and support!"
+    },
+    "depositFaq": {
+        "aq-1": {
+            "question": "When entering the AnyTrade address in the source, we get an invalid address error!",
+            "answer": "Make sure the network of the address you receive from AnyTrade matches the network your cryptocurrency is on and the one you intend to use for the transaction."
+        },
+        "aq-2": {
+            "question": "When depositing cryptocurrency to AnyTrade, I get an insufficient balance error in the source!",
+            "answer": "When withdrawing from a source other than AnyTrade, pay attention to the type and amount of cryptocurrency required for transaction fees. Usually, transferring crypto from software wallets requires the native token of that network to pay the transaction fee. For example, to transfer USDT on the TRON network, you need to have TRON in your personal wallet."
+        },
+        "aq-3": {
+            "question": "Why are some networks disabled for deposits?",
+            "answer": "Crypto transfer networks occasionally undergo updates, during which deposits on that network are temporarily disabled. Also, deposits for certain networks may be unavailable for a short time due to AnyTrade’s technical infrastructure improvements."
+        },
+        "aq-4": {
+            "question": "I forgot to enter the required memo/tag when depositing cryptocurrency, and the transfer hasn’t gone through!",
+            "answer": "If you don’t enter the required memo, tag, or comment when depositing cryptocurrencies that require it (such as Toncoin or Ripple), the deposited funds will not be credited to your wallet. To recover your deposit, you need to contact AnyTrade support."
+        }
+    },
+    "memoAlert": "It is necessary to correctly fill in the address and Memo address on the withdrawal platform, otherwise the USDT deposit will be lost.",
+    "memoAlertBtn": "Display Address and Memo"
+}

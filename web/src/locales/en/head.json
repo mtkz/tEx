@@ -1,0 +1,42 @@
+{
+  "homePage": {
+    "title": "AnyTrade Exchange: Iran’s Most Up-to-Date Cryptocurrency Exchange | Buy Crypto",
+    "description": "AnyTrade Online Exchange — the largest cryptocurrency market — instant crypto trading — 24/7 support — secure digital asset storage"
+  },
+  "marketPage": {
+    "title": "Buy & Sell Cryptocurrency | AnyTrade",
+    "description": "Buy and sell various cryptocurrencies with real-time prices, high security, and fast settlement at Iran’s most up-to-date crypto exchange."
+  },
+  "spotTradePage": {
+    "title": "{{marketPrice}} | {{market}} | AnyTrade Market",
+    "description": "AnyTrade Online Exchange — the largest cryptocurrency market — instant crypto trading — 24/7 support — secure digital asset storage"
+  },
+  "convertTradePage": {
+    "title": "Easy Purchase of {{quote}} with {{base}} on AnyTrade",
+    "description": "AnyTrade Online Exchange — the largest cryptocurrency market — instant crypto trading — 24/7 support — secure digital asset storage"
+  },
+  "CoinPricePage": {
+    "title": "{{coinName}} Price – Today’s {{coinSymbol}} Rate | AnyTrade",
+    "description": "AnyTrade Online Exchange — the largest cryptocurrency market — instant crypto trading — 24/7 support — secure digital asset storage"
+  },
+  "loginPage": {
+    "title": "Login | AnyTrade",
+    "description": "AnyTrade Online Exchange — the largest cryptocurrency market — instant crypto trading — 24/7 support — secure digital asset storage"
+  },
+  "signUpPage": {
+    "title": "Sign Up | AnyTrade",
+    "description": "AnyTrade Online Exchange — the largest cryptocurrency market — instant crypto trading — 24/7 support — secure digital asset storage"
+  },
+  "resetPasswordPage": {
+    "title": "Reset Password | AnyTrade",
+    "description": "AnyTrade Online Exchange — the largest cryptocurrency market — instant crypto trading — 24/7 support — secure digital asset storage"
+  },
+  "oAuthPage": {
+    "title": "Login with Google | AnyTrade",
+    "description": "AnyTrade Online Exchange — the largest cryptocurrency market — instant crypto trading — 24/7 support — secure digital asset storage"
+  },
+  "downloadPage": {
+    "title": "Download AnyTrade App | AnyTrade",
+    "description": "AnyTrade Online Exchange — the largest cryptocurrency market — instant crypto trading — 24/7 support — secure digital asset storage"
+  }
+}

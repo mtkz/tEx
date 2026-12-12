@@ -1,0 +1,18 @@
+@layer utilities {
+  .table-scrollbar {
+    @apply scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-transparent hover:scrollbar-thumb-gray-500
+  }
+
+  .scrollable-horizontal {
+    @apply w-full overflow-x-scroll whitespace-nowrap;
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE 10+ */
+  }
+
+  .scrollable-horizontal::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari */
+  }
+}

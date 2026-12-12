@@ -1,0 +1,55 @@
+@layer utilities {
+  /* ============================
+     DESKTOP LAYOUT
+  ============================= */
+  .grid-layout-coin-desktop {
+    display: grid;
+
+    grid-template-areas:
+      "price-card buy"
+      "chart buy"
+      "chart movers"
+      "chart movers"
+      "history movers"
+      "content movers";
+
+    grid-template-columns:
+      2fr
+      1fr;
+
+    grid-template-rows:
+      auto
+      auto
+      auto
+      auto;
+
+    gap: 1.5rem;
+  }
+
+  /* ============================
+     TABLET LAYOUT
+  ============================= */
+  .grid-layout-coin-tablet {
+    display: grid;
+
+    grid-template-areas:
+      "price-card"
+      "buy"
+      "chart"
+      "history"
+      "content"
+      "movers";
+
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 1.25rem;
+  }
+
+  /* AREA CLASSES */
+  .area-price-card { grid-area: price-card; }
+  .area-chart      { grid-area: chart; }
+  .area-history    { grid-area: history; }
+  .area-content    { grid-area: content; }
+  .area-buy        { grid-area: buy; }
+  .area-movers     { grid-area: movers; }
+}

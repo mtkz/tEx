@@ -1,0 +1,20 @@
+{
+  "limit": "لیمیت",
+  "market": "مارکت",
+  "stop-limit": "استاپ لیمیت",
+  "stop-market": "استاپ مارکت",
+  "oco": "OCO",
+  "all": "همه",
+  "sell": "فروش",
+  "buy": "خرید",
+  "filled": "تکمیل‌شده",
+  "open": "باز",
+  "canceled": "لغوشده",
+  "partially_canceled": "به‌صورت جزئی لغوشده",
+  "maker": "میکر",
+  "taker": "تیکر",
+  "bank": "بانکی",
+  "internal": "داخلی",
+  "pending": "در انتظار",
+  "succeeded": "موفق"
+}

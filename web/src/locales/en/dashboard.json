@@ -1,0 +1,141 @@
+{
+  "wallets": "Wallets",
+  "overview": "Overview",
+  "spot": "Spot",
+  "maker": "Maker",
+  "taker": "Taker",
+  "wallet-history": "Wallet History",
+  "deposit": "Deposit",
+  "withdraw": "Withdraw",
+  "transfer": "Transfer",
+  "equity-trend": "Equity Trend",
+  "recent-transactions": "Recent Transactions",
+  "pending": "Pending",
+  "succeeded": "succeeded",
+  "withdrawal": "Withdrawal",
+  "view-all": "View all",
+  "assets-list": "Assets list",
+  "estimated-balance": "Estimated Balance",
+  "convert": "Convert",
+  "tether-us": "TetherUS",
+  "crypto": "Crypto",
+  "total": "Total",
+  "available-balance": "Available balance",
+  "frozen-balance": "Frozen balance",
+  "usdt-valuation": "USDT valuation",
+  "action": "Action",
+  "trade": "Trade",
+  "hide-small-balances": "Hide small balance",
+  "order-history": "Order History",
+  "spot-trading-fees": "Spot trading fees",
+  "details": "Details",
+  "maker-fee": "Maker fee",
+  "taker-fee": "Taker fee",
+  "trade-history": "Trade History",
+  "open-order": "Open Order",
+  "convert-history": "Convert History",
+  "trading-pairs": "Trading pairs",
+  "all-pairs": "All pairs",
+  "all": "All",
+  "review": "Review",
+  "withdrawal-details": "Withdrawal Details",
+  "cancel-withdrawal": "Cancel Withdrawal",
+  "amount": "Amount",
+  "pending-withdrawal": "Pending Withdrawal",
+  "withdrawal-succeeded": "Withdrawal Succeeded",
+  "withdraw-submitted": "Withdrawal request submitted",
+  "system-processing": "System processing",
+  "withdraw-completed": "Withdrawal completed",
+  "transfer-network": "Transfer Network",
+  "transaction-hash": "Transaction Hash",
+  "network-fee": "Network Fee",
+  "remark": "Remark",
+  "address": "Address",
+  "date": "Date",
+  "type": "Type",
+  "internalTransfer": "Internal transfer",
+  "onChainTransfer": "On-chain transfer",
+  "shebaNumber": "Iban",
+  "transferFee": "Transfer fee",
+  "shebaSelectRequired": "Please select an iban",
+  "shebaNo": "Iban",
+  "accountHolder": "Account holder",
+  "fiatWithdrawTip": "The maximum withdrawal limit is 200 million Tomans per day.",
+  "transactionDetails": "Transaction details",
+  "receivedAmount": "Received amount",
+  "from": "From",
+  "to": "To",
+  "destinationBank": "Destination Bank",
+  "fromCard": "from card",
+  "toCard": "to card",
+  "cardsManagement": "Card Management",
+  "destinationCard": "Destination Card",
+  "belongTo": "Belong to",
+  "accountNumber": "Account Number",
+  "cardNumber": "Card Number",
+  "iban": "Iban",
+  "destinationIban": "Destination Iban",
+  "depositId": "Deposit ID",
+  "for": "For",
+  "destinationAccount": "Destination Account",
+  "cardToCard": "Card-to-Card",
+  "verifiedDeposit": "Verified Deposit(Paya or Satna)",
+  "accountToAccount": "Account-to-Account",
+  "fiatDeposit": "Toman Deposit",
+  "fiatDepositTips": {
+    "tip-1": "To avoid errors in deposits, it is recommended to use your bank’s official application or visit one of the bank’s ATMs.",
+    "tip-2": "Be sure to make the deposit using the card that you have registered and verified in AnyTrade. Please refrain from depositing funds via any other bank cards.",
+    "tip-3": "In the “Payment Purpose” or “Reason” section, select only Purchase of Goods” or “Purchase of Services.” If you choose any other option, the deposit will not be processed."
+  },
+  "fiatDepositModal": {
+    "accountToAccount": {
+      "text-1": "At the moment, account-to-account deposits are only available through the banks below. Please add an account from one of them.",
+      "text-2": "If your bank is not on the list, you can use <actionLink>{{option}}</actionLink>."
+    },
+    "toCardAlert": "Choose one of these banks as TO, there is no difference between them."
+  },
+  "fiatDepositHeaderBox": {
+    "amount": {
+      "under": "under 10M Toman",
+      "over": "over 10M Toman"
+    },
+    "chargeTime": {
+      "general": "under 10 minutes",
+      "paya": "in Paya cycles"
+    },
+    "text-1": "Suitable for deposits <mark>{{amount}}</mark>",
+    "text-2": "Charge your wallet <actionMark>{{time}}</actionMark>"
+  },
+  "payaCycleModal": {
+    "title": "Wallet Top-up Time via Bank Deposit (Paya)",
+    "paragraph": "Your deposit via the Paya system is reviewed at specific time intervals. These intervals, called 'Paya cycles,' are times when banks process deposits in batches. After review in the nearest cycle, the deposited amount will be credited to your AnyTrade wallet.",
+    "table": {
+      "payaProcessingAndWalletTopUp": "Paya Processing",
+      "transactionTime": "Transaction Time"
+    },
+    "alert": "On Fridays and public holidays, Paya processing occurs only at 12:45 PM. Deposits made after this time will be processed in the first cycle of the following day.",
+    "btn": "ok"
+  },
+  "cancelWithdrawMsg": "Your withdrawal has just canceled",
+  "withdrawal-canceled": "Withdrawal Canceled",
+  "equityTrend": "Equity Trend",
+  "equityTrendTimeFilters": {
+    "week": "Last 7 days",
+    "month": "Last 30 days"
+  },
+  "balance": "Balance",
+  "recentHistoryTitle": {
+    "deposit": {
+      "crypto": "Recent Crypto Deposits",
+      "fiat": "Recent Toman Deposits"
+    },
+    "withdrawal": {
+      "crypto": "Recent Crypto Withdrawals",
+      "fiat": "Recent Toman Withdrawal"
+    }
+  },
+  "history": "History",
+  "selectableList": {
+    "empty": "No items available"
+  }
+}

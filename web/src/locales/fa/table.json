@@ -1,0 +1,53 @@
+{
+  "status": "وضعیت",
+  "market": "جفت معاملاتی",
+  "side": "نوع سفارش",
+  "type": "نوع",
+  "price": "قیمت",
+  "stop": "شرط فعال‌سازی",
+  "quantity": "مقدار",
+  "total": "مجموع",
+  "hasTpsl": "حد سود/ضرر (TP/SL)",
+  "finishedBase": "مقدار نهایی پایه",
+  "finishedQuote": "مقدار نهایی مظنه",
+  "finishedFee": "کارمزد",
+  "filledPercentage": "درصد تکمیل‌شده",
+  "createdAt": "زمان ثبت",
+  "action": "عملیات",
+  "fee": "کارمزد",
+  "role": "نقش",
+  "withdrawalStatus": "وضعیت برداشت",
+  "depositStatus": "وضعیت واریز",
+  "networktype": "نوع شبکه",
+  "deleteOrder": {
+    "success": {
+      "single": "سفارش شما با موفقیت لغو شد",
+      "all": "تمام سفارش‌های شما با موفقیت لغو شدند"
+    }
+  },
+  "cancelAll": "لغو همه",
+  "time": "زمان",
+  "consumeAmount": "مقدار واقعی مصرف‌شده",
+  "receivedAmount": "مقدار واقعی دریافت‌شده",
+  "rate": "نرخ تبدیل",
+  "orderId": "شناسه سفارش",
+  "succeed": "موفق",
+  "review": "بررسی",
+  "amount": "مقدار",
+  "network": "شبکه",
+  "address": "آدرس",
+  "hash": "هش",
+  "details": "جزئیات",
+  "crypto": "رمزارز",
+  "iban": "شماره شبا",
+  "startDate": "تاریخ مبدا",
+  "endDate": "تاریخ مقصد",
+  "shortcutTimes": {
+    "1-day": "1 روز",
+    "3-day": "3 روز",
+    "1-week": "1 هفته",
+    "1-month": "1 ماه",
+    "time": "زمان"
+  },
+  "currency": "ارز"
+}

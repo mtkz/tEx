@@ -1,0 +1,141 @@
+{
+  "wallets": "کیف‌پول‌ها",
+  "overview": "نمای کلی",
+  "spot": "اسپات",
+  "maker": "میکر",
+  "taker": "تیکر",
+  "wallet-history": "تاریخچه کیف‌پول",
+  "deposit": "واریز",
+  "withdraw": "برداشت",
+  "transfer": "انتقال",
+  "equity-trend": "روند دارایی",
+  "recent-transactions": "تراکنش‌های اخیر",
+  "pending": "در انتظار",
+  "succeeded": "موفق",
+  "withdrawal": "برداشت",
+  "view-all": "مشاهده همه",
+  "assets-list": "فهرست دارایی‌ها",
+  "estimated-balance": "موجودی تخمینی",
+  "convert": "تبدیل",
+  "tether-us": "تتر (USDT)",
+  "crypto": "رمزارز",
+  "total": "مجموع",
+  "available-balance": "موجودی قابل برداشت",
+  "frozen-balance": "موجودی مسدودشده",
+  "usdt-valuation": "ارزش به تتر (USDT)",
+  "action": "عملیات",
+  "trade": "معامله",
+  "hide-small-balances": "پنهان کردن موجودی‌های کم",
+  "order-history": "تاریخچه سفارشات",
+  "spot-trading-fees": "کارمزد معاملات اسپات",
+  "details": "جزئیات",
+  "maker-fee": "کارمزد میکر",
+  "taker-fee": "کارمزد تیکر",
+  "trade-history": "تاریخچه معاملات",
+  "open-order": "سفارش باز",
+  "convert-history": "تاریخچه تبدیل",
+  "trading-pairs": "جفت‌ارزها",
+  "all-pairs": "همه جفت‌ارزها",
+  "all": "همه",
+  "review": "بررسی",
+  "withdrawal-details": "جزئیات برداشت",
+  "cancel-withdrawal": "لغو برداشت",
+  "amount": "مقدار",
+  "pending-withdrawal": "برداشت در انتظار",
+  "withdrawal-succeeded": "برداشت موفق",
+  "withdraw-submitted": "درخواست برداشت ارسال شد",
+  "system-processing": "در حال پردازش توسط سیستم",
+  "withdraw-completed": "برداشت تکمیل شد",
+  "transfer-network": "شبکه انتقال",
+  "transaction-hash": "شناسه تراکنش (هش)",
+  "network-fee": "کارمزد شبکه",
+  "remark": "توضیح",
+  "address": "آدرس",
+  "date": "تاریخ",
+  "type": "نوع",
+  "internalTransfer": "انتقال داخلی",
+  "onChainTransfer": "انتقال درون‌زنجیره‌ای",
+  "shebaNumber": "شماره شبا",
+  "transferFee": "کارمزد انتقال",
+  "shebaSelectRequired": "لطفاً یک شماره شبا انتخاب کنید",
+  "shebaNo": "شماره شبا",
+  "accountHolder": "صاحب حساب",
+  "fiatWithdrawTip": "حداکثر سقف برداشت روزانه ۲۰۰ میلیون تومان است.",
+  "transactionDetails": "جزئیات تراکنش",
+  "receivedAmount": "مقدار دریافتی",
+  "from": "مبدا",
+  "to": "مقصد",
+  "destinationBank": "بانک مقصد",
+  "fromCard": "کارت مبدا",
+  "toCard": "کارت مقصد",
+  "cardsManagement": "مدیریت کارت‌ها",
+  "destinationCard": "کارت مقصد",
+  "belongTo": "متعلق به",
+  "accountNumber": "شماره حساب",
+  "cardNumber": "شماره کارت",
+  "iban": "شماره شبا",
+  "destinationIban": "شبا مقصد",
+  "depositId": "شناسه واریز",
+  "for": "بابت",
+  "destinationAccount": "حساب مقصد",
+  "cardToCard": "کارت به کارت",
+  "verifiedDeposit": "واریز شناسه‌دار(پایا یا ساتنا)",
+  "accountToAccount": "حساب به حساب",
+  "fiatDeposit": "واریز تومانی",
+  "fiatDepositTips": {
+    "tip-1": "برای جلوگیری از خطا در واریز، توصیه می‌شود از اپلیکیشن رسمی بانک خود استفاده کنید یا به یکی از دستگاه‌های خودپرداز بانک مراجعه نمایید.",
+    "tip-2": "حتماً واریز را با کارتی انجام دهید که در اِنی‌ترید ثبت و تأیید کرده‌اید. لطفاً از واریز وجه با سایر کارت‌های بانکی خودداری کنید.",
+    "tip-3": "در بخش «علت پرداخت» یا «دلیل»، فقط گزینه «خرید کالا» یا «خرید خدمات» را انتخاب کنید. در صورت انتخاب گزینه‌ای دیگر، واریز شما پردازش نخواهد شد."
+  },
+  "fiatDepositModal": {
+    "accountToAccount": {
+      "text-1": "در حال حاضر، واریز حساب به حساب فقط از طریق بانک‌های زیر امکان‌پذیر است. لطفاً یک حساب از یکی از این بانک‌ها اضافه کنید.",
+      "text-2": "اگر بانک شما در فهرست نیست، می‌توانید از <actionLink>{{option}}</actionLink> استفاده کنید."
+    },
+    "toCardAlert": "یکی از این بانک‌ها را به عنوان مقصد انتخاب کنید، تفاوتی بین آن‌ها وجود ندارد."
+  },
+  "fiatDepositHeaderBox": {
+    "amount": {
+      "under": "زیر ۱۰ میلیون تومان",
+      "over": "بیش از ۱۰ میلیون تومان"
+    },
+    "chargeTime": {
+      "general": "کمتر از ۱۰ دقیقه",
+      "paya": "در سیکل‌های پایا"
+    },
+    "text-1": "مناسب برای واریز <mark>{{amount}}</mark>",
+    "text-2": "کیف پول خود را <actionMark>{{time}}</actionMark> شارژ کنید"
+  },
+  "payaCycleModal": {
+    "title": "زمان شارژ کیف پول در واریز بانکی (پایا)",
+    "paragraph": "واریز شما از طریق سامانه پایا در بازه‌های زمانی مشخصی بررسی می‌شود. این بازه‌ها که به آن‌ها «سیکل‌های پایا» گفته می‌شود، زمان‌هایی هستند که بانک‌ها واریزها را به‌صورت گروهی پردازش می‌کنند. پس از بررسی در نزدیک‌ترین سیکل، مبلغ واریزی به کیف پول شما در اِنی‌ترید اضافه خواهد شد.",
+    "table": {
+      "payaProcessingAndWalletTopUp": "پردازش پایا",
+      "transactionTime": "زمان تراکنش"
+    },
+    "alert": "در جمعه‌ها و تعطیلات رسمی، پایا تنها ساعت ۱۲:۴۵ پردازش انجام می‌دهد. واریزهایی که پس از این زمان ثبت شوند، در اولین سیکل روز بعد پردازش خواهند شد.",
+    "btn": "تأیید"
+  },
+  "cancelWithdrawMsg": "برداشت شما لغو شد",
+  "withdrawal-canceled": "برداشت لغو شد",
+  "equityTrend": "روند دارایی‌ها",
+  "equityTrendTimeFilters": {
+    "week": "۷ روز گذشته",
+    "month": "۳۰ روز گذشته"
+  },
+  "balance": "موجودی",
+  "recentHistoryTitle": {
+    "deposit": {
+      "crypto": "واریزهای اخیر رمزارز",
+      "fiat": "واریزهای اخیر تومانی"
+    },
+    "withdrawal": {
+      "crypto": "برداشت‌های اخیر رمزارز",
+      "fiat": "برداشت‌های اخیر تومانی"
+    }
+  },
+  "history": "تاریخچه",
+  "selectableList": {
+    "empty": "آیتمی وجود ندارد"
+  }
+}

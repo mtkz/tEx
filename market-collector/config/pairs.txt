@@ -11,3 +11,13 @@ btc/usdt
 eth/btc
 eth/usdt
 
+sol/usdt
+bnb/usdt
+xrp/usdt
+ada/usdt
+doge/usdt
+avax/usdt
+link/usdt
+atom/usdt
+dot/usdt
+ltc/usdt

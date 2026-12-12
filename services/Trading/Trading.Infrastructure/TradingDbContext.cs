@@ -27,10 +27,15 @@ public sealed class TradingDbContext(DbContextOptions<TradingDbContext> options)
             entity.Property(x => x.MinQuantity).HasColumnType("numeric(38,18)");
             entity.Property(x => x.MaxQuantity).HasColumnType("numeric(38,18)");
             entity.Property(x => x.MinNotional).HasColumnType("numeric(38,18)");
+            entity.Property(x => x.Description).HasMaxLength(512);
+            entity.Property(x => x.WebsiteUrl).HasMaxLength(256);
+            entity.Property(x => x.WhitepaperUrl).HasMaxLength(256);
+            entity.Property(x => x.ExplorerUrl).HasMaxLength(256);
+            entity.Property(x => x.TwitterUrl).HasMaxLength(256);
             entity.HasData(
-                new Instrument { Symbol = "BTCUSDT", BaseAsset = "BTC", QuoteAsset = "USDT", Status = "ACTIVE", PricePrecision = 2, QuantityPrecision = 6, MinQuantity = 0.00001m, MaxQuantity = 100m, MinNotional = 5m, TradingEnabled = true },
-                new Instrument { Symbol = "ETHUSDT", BaseAsset = "ETH", QuoteAsset = "USDT", Status = "ACTIVE", PricePrecision = 2, QuantityPrecision = 4, MinQuantity = 0.0001m, MaxQuantity = 1000m, MinNotional = 5m, TradingEnabled = true },
-                new Instrument { Symbol = "ETHBTC", BaseAsset = "ETH", QuoteAsset = "BTC", Status = "ACTIVE", PricePrecision = 6, QuantityPrecision = 4, MinQuantity = 0.0001m, MaxQuantity = 1000m, MinNotional = 0.0001m, TradingEnabled = true });
+                new Instrument { Symbol = "BTCUSDT", BaseAsset = "BTC", QuoteAsset = "USDT", Status = "ACTIVE", PricePrecision = 2, QuantityPrecision = 6, MinQuantity = 0.00001m, MaxQuantity = 100m, MinNotional = 5m, TradingEnabled = true, Description = "Bitcoin is the first decentralized cryptocurrency, created in 2009.", WebsiteUrl = "https://bitcoin.org", WhitepaperUrl = "https://bitcoin.org/bitcoin.pdf", ExplorerUrl = "https://blockchain.com/explorer", TwitterUrl = "https://twitter.com/bitcoin" },
+                new Instrument { Symbol = "ETHUSDT", BaseAsset = "ETH", QuoteAsset = "USDT", Status = "ACTIVE", PricePrecision = 2, QuantityPrecision = 4, MinQuantity = 0.0001m, MaxQuantity = 1000m, MinNotional = 5m, TradingEnabled = true, Description = "Ethereum is a decentralized platform for smart contracts and dApps.", WebsiteUrl = "https://ethereum.org", WhitepaperUrl = "https://ethereum.org/en/whitepaper", ExplorerUrl = "https://etherscan.io", TwitterUrl = "https://twitter.com/ethereum" },
+                new Instrument { Symbol = "ETHBTC", BaseAsset = "ETH", QuoteAsset = "BTC", Status = "ACTIVE", PricePrecision = 6, QuantityPrecision = 4, MinQuantity = 0.0001m, MaxQuantity = 1000m, MinNotional = 0.0001m, TradingEnabled = true, Description = "Ethereum priced in Bitcoin.", WebsiteUrl = "https://ethereum.org", WhitepaperUrl = "https://ethereum.org/en/whitepaper", ExplorerUrl = "https://etherscan.io", TwitterUrl = "https://twitter.com/ethereum" });
         });
 
         model.Entity<Order>(entity =>

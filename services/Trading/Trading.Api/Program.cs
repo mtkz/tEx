@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Tex.Shared;
 using Tex.Trading.Application;
+using Tex.Trading.Domain;
 using Tex.Trading.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -104,7 +105,7 @@ orders.MapPost("/", async (PlaceOrderRequest request, HttpContext http, OrderSer
     var outcome = await service.PlaceAsync(userId.Value, request, ct);
     if (outcome.Error is not null) return ApiResults.Error(outcome.Status, outcome.Error.Code, outcome.Error.Message);
     var body = Views.Order(outcome.Order!);
-    return Results.Json(body, statusCode: outcome.Order!.Status == "PENDING" ? 202 : 201);
+    return Results.Json(body, statusCode: outcome.Order!.Status == OrderStatus.Pending ? 202 : 201);
 });
 
 orders.MapGet("/open", async (HttpContext http, OrderService service, CancellationToken ct) =>

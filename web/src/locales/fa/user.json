@@ -1,0 +1,102 @@
+{
+  "identiryVerificationSteps": {
+    "step-1": "موبایل",
+    "step-2": "اطلاعات",
+    "step-3": "تأیید شد"
+  },
+  "confirmPhoneNumber": "تأیید شماره موبایل",
+  "identityInformation": "اطلاعات هویتی",
+  "nationalIdPlaceholder": "کدملی خود را وارد کنید",
+  "nationalIDNo": "کدملی",
+  "phoneMatchNationalId": "شماره موبایل باید با کدملی مطابقت داشته باشد.",
+  "nationalIdMatchPhone": "کدملی باید با شماره موبایل مطابقت داشته باشد.",
+  "birthdayRequiredError": "تاریخ تولد الزامی است",
+  "nationalIdRequiredError": "کدملی الزامی است",
+  "nationalIdLengthError": "کدملی باید دقیقاً 10 رقم باشد",
+  "verified": "تأیید شده",
+  "removeCard": "حذف کارت",
+  "addBankAccount": "افزودن حساب بانکی",
+  "addBankInput": {
+    "label": "شماره کارت یا شبا (بدون IR)",
+    "placeholder": "شماره کارت یا شبا را وارد کنید",
+    "errors": {
+      "required": "شماره کارت یا شبا الزامی است",
+      "shebaLength": "شماره شبا معتبر نیست",
+      "cardNumberLength": "شماره کارت معتبر نیست"
+    }
+  },
+  "addBankAccountSuccessMsg": "حساب بانکی شما با موفقیت افزوده شد",
+  "addBankAlert": "حساب بانکی باید متعلق به کد ملی {{nationalId}} باشد",
+  "bankInformation": "اطلاعات بانکی",
+  "remCardSuccessMsg": "کارت شما حذف شد",
+  "identityVerifiedMsg": "هویت شما با موفقیت تأیید شد",
+  "identityBlockModal": {
+    "des": "برای ادامه، لطفاً هویت خود را تأیید کنید.",
+    "cta": "همین حالا تأیید کنید"
+  },
+  "blockModalTitle": "لطفاً اقدام کنید",
+  "securityLevels": {
+    "low": "پایین",
+    "mid": "متوسط",
+    "high": "بالا"
+  },
+  "securityLevel": "سطح امنیت",
+  "securityMsgs": {
+    "default": "در حال بررسی سطح امنیت شما هستیم...",
+    "low": "حساب شما به‌صورت جزئی محافظت شده است. برای افزایش امنیت، {{missing1}} یا {{missing2}} را فعال کنید.",
+    "mid": "حساب شما به‌خوبی محافظت شده است. برای حداکثر امنیت، فعال‌سازی {{missing1}} را در نظر بگیرید.",
+    "high": "عالی! تمام روش‌های تأیید دومرحله‌ای فعال هستند — حساب شما بالاترین سطح امنیت را دارد."
+  },
+  "verifyNow": "اکنون تأیید کنید",
+  "unverified": "تأیید نشده",
+  "birthday": "تاریخ تولد",
+  "joinDate": "تاریخ عضویت:",
+  "identityVerification": "تایید هویت",
+  "userAccount": "حساب کاربری",
+  "twoFaVerification": {
+    "label": "کد Google Authenticator",
+    "des": "Google Authenticator خود را متصل کنید تا هنگام برداشت وجه یا تنظیمات امنیتی، لایه‌ی امنیتی اضافی فراهم شود."
+  },
+  "mobileVerification": {
+    "label": "تأیید موبایل",
+    "des": "شماره موبایل خود را به حساب‌تان متصل کنید تا برای تأیید برداشت، تغییر رمز عبور و تنظیمات امنیتی، کدهای تأیید از طریق پیامک دریافت کنید."
+  },
+  "emailVerification": {
+    "label": "تأیید ایمیل",
+    "des": "آدرس ایمیل خود را به حساب‌تان متصل کنید تا برای ورود، بازیابی رمز عبور و تأیید برداشت وجه استفاده شود."
+  },
+  "loginPass": {
+    "label": "رمز عبور ورود",
+    "des": "قدرت رمز عبور خود را افزایش دهید تا امنیت حساب‌تان بیشتر شود."
+  },
+  "advanceSetting": "تنظیمات پیشرفته",
+  "unbind": "لغو اتصال",
+  "2fa": "احرازهویت دومرحله‌ای",
+  "twoFaBlockModal": {
+    "des": "لطفاً برای ادامه، احراز هویت دو مرحله‌ای را فعال کنید.",
+    "cta": "فعال‌سازی"
+  },
+  "enable": "فعال کردن",
+  "change": "تغییر دادن",
+  "enabled": "فعال",
+  "disabled": "غیرفعال",
+  "loginHistory": "تاریخچه ورود",
+  "loginHistoryDescription": "تاریخچه ورود و فعالیت‌های امنیتی را مشاهده کنید.",
+  "last-active": "آخرین فعالیت",
+  "ip-address": "آدرس IP",
+  "user-agent": "اطلاعات مرورگر",
+  "status": "وضعیت",
+  "action": "عملیات",
+  "terminate": "توقف",
+  "terminate-all": "توقف همه",
+  "time": "زمان",
+  "revoke": "لغو شده",
+  "active": "فعال",
+  "expired": "منقضی شده",
+  "referralSection": {
+    "title": "دعوت دوستان",
+    "subtitle": "تا <span1>{{percentage}}%</span1> بازپرداخت کمیسیون",
+    "referralCode": "کد دعوت:",
+    "cta": "اشتراک‌گذاری کد"
+  }
+}

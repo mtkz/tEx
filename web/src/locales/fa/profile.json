@@ -1,0 +1,20 @@
+{
+    "editProfile": "ویرایش پروفایل",
+    "setNickname": "تنظیم نام مستعار",
+    "nickname": "نام مستعار",
+    "nicknamePlaceholder": "نام مستعار خود را وارد کنید",
+    "location": "موقعیت",
+    "iran": "ایران",
+    "gender": "جنسیت",
+    "genderPlaceholder": "جنسیت خود را انتخاب کنید",
+    "male": "مرد",
+    "female": "زن",
+    "bio": "درباره من",
+    "bioPlaceholder": "چیزی درباره خودتان بنویسید",
+    "birthday": "تاریخ تولد",
+    "savedMassage": "با موفقیت ذخیره شد",
+    "accountInfo": "اطلاعات حساب",
+    "joinDate": "تاریخ عضویت:",
+    "avatarSavedMassage": "آواتار شما با موفقیت ذخیره شد",
+    "updateAvatar": "به‌روزرسانی آواتار"
+}

@@ -1,0 +1,409 @@
+{
+    "categories": [
+        {
+            "subLinks": [
+                {
+                    "href": "/trade/convert/BTC",
+                    "label": {
+                        "en": "Easy purchase",
+                        "fa": "خرید اسان"
+                    }
+                },
+                {
+                    "href": "/trade/spot/BTC_USDT",
+                    "label": {
+                        "en": "Trade(spot)",
+                        "fa": "معامله(اسپات)"
+                    }
+                },
+                {
+                    "href": "/dashboard/deposit",
+                    "label": {
+                        "en": "Crypto deposit",
+                        "fa": "واریز رمزارز"
+                    }
+                }
+            ],
+            "title": {
+                "en": "Services",
+                "fa": "خدمات"
+            }
+        },
+        {
+            "subLinks": [
+                {
+                    "href": "/trade/convert/BTC",
+                    "label": {
+                        "en": "Sell Bitcoin",
+                        "fa": "فروش بیت کوین"
+                    }
+                },
+                {
+                    "href": "/trade/convert/ETH",
+                    "label": {
+                        "en": "Sell Ehereum",
+                        "fa": "فروش اتریوم"
+                    }
+                },
+                {
+                    "href": "/trade/convert/USDT",
+                    "label": {
+                        "en": "Sell Theater",
+                        "fa": "فروش تتر"
+                    }
+                }
+            ],
+            "title": {
+                "en": "Sell Crypto",
+                "fa": "فروش رمزارز"
+            }
+        },
+        {
+            "subLinks": [
+                {
+                    "href": "/trade/convert/BTC",
+                    "label": {
+                        "en": "Buy Bitcoin",
+                        "fa": "خرید بیت کوین"
+                    }
+                },
+                {
+                    "href": "/trade/convert/ETHT",
+                    "label": {
+                        "en": "Buy Ehereum",
+                        "fa": "خرید اتریوم"
+                    }
+                },
+                {
+                    "href": "/trade/convert/USDT",
+                    "label": {
+                        "en": "Buy Theater",
+                        "fa": "خرید تتر"
+                    }
+                }
+            ],
+            "title": {
+                "en": "Buy Crypto",
+                "fa": "خرید رمزارز"
+            }
+        },
+        {
+            "subLinks": [
+                {
+                    "href": "/sign-up",
+                    "label": {
+                        "en": "Sign Up",
+                        "fa": "ثبت نام"
+                    }
+                },
+                {
+                    "href": "/login",
+                    "label": {
+                        "en": "Login",
+                        "fa": "ورود"
+                    }
+                },
+                {
+                    "href": "/user/profile",
+                    "label": {
+                        "en": "User Account",
+                        "fa": "اطلاعات حساب کاربری"
+                    }
+                },
+                {
+                    "href": "/user/bank-information",
+                    "label": {
+                        "en": "Bank Information",
+                        "fa": "اطلاعات بانکی"
+                    }
+                }
+            ],
+            "title": {
+                "en": "User Account",
+                "fa": "حساب کاربری"
+            }
+        }
+    ],
+    "download_options_section": [
+        {
+            "version_type": {
+                "en": "Android Version",
+                "fa": "نسخه اندروید"
+            },
+            "options": [
+                {
+                    "icon": "https://payhubix.storage.iran.liara.space/icons/linkedin.png",
+                    "href": "t.me/anytrade_official",
+                    "isSoon": false,
+                    "platform": {
+                        "en": "Google Play",
+                        "fa": "گوگل پلی"
+                    },
+                    "label": {
+                        "en": "GET IT ON",
+                        "fa": "دریافت از"
+                    }
+                },
+                {
+                    "icon": "https://payhubix.storage.iran.liara.space/icons/linkedin.png",
+                    "href": "t.me/anytrade_official",
+                    "isSoon": false,
+                    "platform": {
+                        "en": "CafeBazar",
+                        "fa": "کافه بازار"
+                    },
+                    "label": {
+                        "en": "GET IT ON",
+                        "fa": "دریافت از"
+                    }
+                },
+                {
+                    "icon": "https://payhubix.storage.iran.liara.space/icons/linkedin.png",
+                    "href": "t.me/anytrade_official",
+                    "isSoon": false,
+                    "platform": {
+                        "en": "MyKet",
+                        "fa": "مایکت"
+                    },
+                    "label": {
+                        "en": "GET IT ON",
+                        "fa": "دریافت از"
+                    }
+                },
+                {
+                    "icon": "https://payhubix.storage.iran.liara.space/icons/linkedin.png",
+                    "href": "t.me/anytrade_official",
+                    "isSoon": false,
+                    "platform": {
+                        "en": "Directly",
+                        "fa": "مستقیم"
+                    },
+                    "label": {
+                        "en": "GET IT",
+                        "fa": "دریافت"
+                    }
+                }
+            ]
+        },
+        {
+            "version_type": {
+                "en": "IOS Version",
+                "fa": "نسخه IOS"
+            },
+            "options": [
+                {
+                    "icon": "https://payhubix.storage.iran.liara.space/icons/linkedin.png",
+                    "href": "t.me/anytrade_official",
+                    "isSoon": false,
+                    "platform": {
+                        "en": "PAW",
+                        "fa": "PAW"
+                    },
+                    "label": {
+                        "en": "GET IT AS",
+                        "fa": "دریافت"
+                    }
+                }
+            ]
+        }
+    ],
+    "download_options_footer": [
+        {
+            "icon": "https://payhubix.storage.iran.liara.space/icons/linkedin.png",
+            "href": "t.me/anytrade_official",
+            "isSoon": false,
+            "platform": {
+                "en": "Google Play",
+                "fa": "گوگل پلی"
+            },
+            "label": {
+                "en": "GET IT ON",
+                "fa": "دریافت از"
+            }
+        },
+        {
+            "icon": "https://payhubix.storage.iran.liara.space/icons/linkedin.png",
+            "href": "t.me/anytrade_official",
+            "isSoon": true,
+            "platform": {
+                "en": "CafeBazar",
+                "fa": "کافه بازار"
+            },
+            "label": {
+                "en": "GET IT ON",
+                "fa": "دریافت از"
+            }
+        },
+        {
+            "icon": "https://payhubix.storage.iran.liara.space/icons/linkedin.png",
+            "href": "t.me/anytrade_official",
+            "isSoon": true,
+            "platform": {
+                "en": "MyKet",
+                "fa": "مایکت"
+            },
+            "label": {
+                "en": "GET IT ON",
+                "fa": "دریافت از"
+            }
+        }
+    ],
+    "download_options_hero": {
+        "option_1": {
+            "icon": "simple-icons:googleplay",
+            "href": "t.me/anytrade_official",
+            "isSoon": false,
+            "platform": {
+                "en": "Google Play",
+                "fa": "گوگل پلی"
+            }
+        },
+        "option_2": {
+            "icon": "simple-icons:apple",
+            "href": "t.me/anytrade_official",
+            "isSoon": false,
+            "platform": {
+                "en": "IOS Version",
+                "fa": "نسخه IOS"
+            }
+        }
+    },
+    "faq_section_home": [
+        {
+            "question": {
+                "fa": "صرافی رمزارز چیست و چطور کار می‌کند؟",
+                "en": "What is a cryptocurrency exchange and how does it work?"
+            },
+            "answer": {
+                "fa": "صرافی رمزارز یک پلتفرم آنلاین است که امکان خرید، فروش و تبادل ارزهای دیجیتال مانند بیت‌کوین، اتریوم و تتر را فراهم می‌کند. این صرافی‌ها نقش واسط بین خریداران و فروشندگان را ایفا می‌کنند و محیطی امن برای انجام معاملات ارزهای دیجیتال ایجاد می‌نمایند.\nنحوه کار: کاربران پس از ثبت‌نام و احراز هویت، حساب خود را شارژ کرده و می‌توانند ارزهای دیجیتال را خریداری، فروش یا مبادله کنند و سپس دارایی خود را برداشت نمایند.\nصرافی‌ها با دریافت کارمزد از هر تراکنش، درآمدزایی می‌کنند و در عوض امنیت، نقدینگی و سرعت بالا در انجام معاملات را تضمین می‌نمایند.",
+                "en": "A cryptocurrency exchange is an online platform that allows users to buy, sell, and trade digital assets such as Bitcoin, Ethereum, and Tether. These exchanges act as intermediaries between buyers and sellers and provide a secure environment for digital asset transactions.\nHow it works: After signing up and completing verification, users can top up their account, buy or sell cryptocurrencies, exchange assets, and withdraw their funds.\nExchanges earn revenue through transaction fees while providing security, liquidity, and fast execution of trades."
+            }
+        },
+        {
+            "question": {
+                "fa": "اِنی‌ترید چیست؟",
+                "en": "What is AnyTrade?"
+            },
+            "answer": {
+                "fa": "اِنی‌ترید (AnyTrade) یک پلتفرم نوآورانه برای معامله و نگهداری ارزهای دیجیتال است که با رویکردی جدید و استانداردهای مدرن، محیطی امن، سریع و حرفه‌ای برای خرید، فروش و مدیریت دارایی‌های دیجیتال فراهم می‌کند.",
+                "en": "AnyTrade is an innovative platform for trading and managing digital assets, built with a modern approach and advanced standards to provide a secure, fast, and professional environment for buying, selling, and storing cryptocurrencies."
+            }
+        },
+        {
+            "question": {
+                "fa": "اِنی‌ترید از چه رمزارزهایی پشتیبانی می‌کند؟",
+                "en": "Which cryptocurrencies does AnyTrade support?"
+            },
+            "answer": {
+                "fa": "اِنی‌ترید از سبد متنوعی شامل بیش از ۴۰۰ رمزارز معتبر و شناخته‌شده در بازار جهانی، از جمله بیت‌کوین (BTC)، اتریوم (ETH)، تتر (USDT) و دیگر آلت‌کوین‌های محبوب پشتیبانی می‌کند. لیست کامل این رمزارزها در صفحه «قیمت رمزارز» قابل مشاهده است.",
+                "en": "AnyTrade supports a diverse list of over 400 well-known and reputable cryptocurrencies, including Bitcoin (BTC), Ethereum (ETH), Tether (USDT), and many popular altcoins. The full list is available on the “Crypto Prices” page."
+            }
+        },
+        {
+            "question": {
+                "fa": "امنیت حساب و دارایی‌های من در اِنی‌ترید چگونه تأمین می‌شود؟",
+                "en": "How does AnyTrade ensure the security of my account and assets?"
+            },
+            "answer": {
+                "fa": "اِنی‌ترید از زیرساخت‌های امنیتی پیشرفته برای حفاظت از دارایی‌ها استفاده می‌کند. با این حال، امنیت یک مسئولیت دوجانبه است. اکیداً توصیه می‌کنیم با فعال‌سازی تأیید دو مرحله‌ای (2FA)، استفاده از رمز عبور قدرتمند و بررسی دقیق آدرس‌ها پیش از تراکنش، امنیت حساب خود را افزایش دهید.",
+                "en": "AnyTrade uses advanced security infrastructure to protect users’ assets. However, security is a shared responsibility. We strongly recommend enabling two-factor authentication (2FA), using a strong password, and verifying addresses carefully before making transactions."
+            }
+        },
+        {
+            "question": {
+                "fa": "آیا صرافی رمزارز اِنی‌ترید امن و قابل اعتماد است؟",
+                "en": "Is AnyTrade a secure and trustworthy cryptocurrency exchange?"
+            },
+            "answer": {
+                "fa": "اعتماد کاربران ارزشمندترین دارایی اِنی‌ترید است. این پلتفرم با تکیه بر شفافیت، پشتیبانی ۲۴ ساعته و پایبندی به اصول مشتری‌مداری، محیطی امن و مطمئن برای انجام معاملات ارزهای دیجیتال فراهم می‌کند.",
+                "en": "User trust is AnyTrade’s most valuable asset. With a focus on transparency, 24/7 support, and a customer-centric approach, AnyTrade provides a secure and reliable environment for cryptocurrency trading."
+            }
+        }
+    ],
+    "faq_download_page": [
+        {
+            "question": {
+                "fa": "آیا خرید و فروش ارز دیجیتال با اپلیکیشن صرافی اِنی‌ترید، امکان‌پذیر است؟",
+                "en": "Is it possible to buy and sell cryptocurrencies through the AnyTrade exchange app?"
+            },
+            "answer": {
+                "fa": "بله. برای انجام خرید و فروش ارزهای دیجیتال مطرح بازار کریپتوکارنسی، کافی است که از طریق سایت یا اپلیکیشن صرافی ارز دیجیتال اِنی‌ترید، در این پلتفرم ثبت‌نام و اطلاعات حساب کاربری خود را تکمیل کنید. پس از ثبت‌نام می‌توانید برای خرید بیت کوین، تتر و سایر ارزهای دیجیتال، اقدام کنید.",
+                "en": "Yes. To trade popular cryptocurrencies in the market, simply register and complete your account information on the AnyTrade exchange platform via the website or mobile app. After registration, you can easily buy Bitcoin, Tether, and other major cryptocurrencies."
+            }
+        },
+        {
+            "question": {
+                "fa": "اپلیکیشن صرافی ارز دیجیتال اِنی‌ترید از کیف پول دیجیتال پشتیبانی می‌کند؟",
+                "en": "Does the AnyTrade exchange app support a digital wallet?"
+            },
+            "answer": {
+                "fa": "شما با ثبت‌نام در اِنی‌ترید یک کیف پول اختصاصی ارزهای دیجیتال خواهید داشت. این کیف پول از طریق اپلیکیشن نیز قابل مدیریت است و می‌توانید تراکنش‌های واریز، برداشت و معاملات خود را هر جا که هستید، به سادگی و سرعت بالا، مدیریت و کنترل کنید",
+                "en": "Yes. Once you register on AnyTrade, you will have your own dedicated cryptocurrency wallet. This wallet can be managed directly through the mobile app, allowing you to easily deposit, withdraw, and trade your digital assets anytime and anywhere with high speed and convenience."
+            }
+        },
+        {
+            "question": {
+                "fa": "ویژگی‌های مهم برنامه خرید ارز دیجیتال اِنی‌ترید چیست؟",
+                "en": "What are the key features of the AnyTrade crypto app?"
+            },
+            "answer": {
+                "fa": "امکان خریدوفروش رمزارزهای مطرح و محبوب بازار، ابزار نمایش درصد سود و زیان، خرید آسان ارز دیجیتال با سه کلیک، بخش ترید و معامله حرفه‌ای ارزهای دیجیتال، تنها چند ویژگی مهمی هستند که در این اپلیکیشن، طراحی و پیاده شده است.",
+                "en": "Buying and selling popular cryptocurrencies, profit and loss tracking tools, quick crypto purchase in just three clicks and professional trading section"
+            }
+        },
+        {
+            "question": {
+                "fa": "چرا برنامه موبایل اِنی‌ترید، بهترین اپلیکیشن ارز دیجیتال در ایران است؟",
+                "en": "Why is the AnyTrade mobile app considered the best crypto app in Iran?"
+            },
+            "answer": {
+                "fa": "رابط کاربری ساده، سریع و زیبا در کنار پشتیبانی از بهترین ارزهای دیجیتال جهان باعث شده است تا اپلیکیشن اِنی‌ترید به عنوان بهترین نرم افزار خرید و فروش ارزهای دیجیتال در ایران شناخته شود. فرقی نمی‌کند شما مبتدی باشید یا حرفه‌ای؛ کار با اپلیکیشن اِنی‌ترید برایتان خیلی ساده است.",
+                "en": "A clean, fast, and user-friendly interface combined with support for leading global cryptocurrencies makes AnyTrade one of the best apps for buying and selling digital currencies in Iran. Whether you’re a beginner or an expert, AnyTrade’s app is designed to make your experience simple and efficient."
+            }
+        },
+        {
+            "question": {
+                "fa": "اپلیکیشن خرید ارز دیجیتال اِنی‌ترید از چه سیستم‌عامل‌هایی پشتیبانی می‌کند؟",
+                "en": "Which operating systems does the AnyTrade app support?"
+            },
+            "answer": {
+                "fa": "نرم‌افزار خرید و فروش ارز دیجیتال اِنی‌ترید قابل نصب و استفاده در سیستم‌های اندرویدی، iOS است. همچین برای دسترسی سریع‌تر، شما می‌توانید از نسخه وب‌اپ اِنی‌ترید نیز استفاده کنید.",
+                "en": "The AnyTrade trading app is available for both Android and iOS devices. You can also access the AnyTrade Web App version for faster and more convenient use."
+            }
+        }
+    ],
+    "social": [
+        {
+            "icon": "https://payhubix.storage.iran.liara.space/icons/linkedin.png",
+            "link": "https://www.linkedin.com/company/anytrade-platform/"
+        },
+        {
+            "icon": "https://payhubix.storage.iran.liara.space/icons/linkedin.png",
+            "link": "https://t.me/anytrade_official"
+        }
+    ],
+    "supports": [
+        {
+            "label": {
+                "en": "Telegram Support ID",
+                "fa": "ایدی تلگرام پشتیبانی"
+            },
+            "icon": "plain-bold-duotone",
+            "link": {
+                "href": "https://t.me/anytrade_support",
+                "content": "@anytrade_support"
+            }
+        },
+        {
+            "label": {
+                "en": "Support Email",
+                "fa": "ایمیل پشتیبانی"
+            },
+            "icon": "letter-bold-duotone",
+            "link": {
+                "href": "mailto:support@anytrade.io",
+                "content": "support@anytrade.io"
+            }
+        }
+    ]
+}
