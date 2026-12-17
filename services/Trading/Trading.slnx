@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/framework/">
+    <Project Path="../../framework/Tex.Framework/Tex.Framework.csproj" />
+  </Folder>
+  <Folder Name="/Trading/">
+    <Project Path="Trading.Api/Trading.Api.csproj" />
+    <Project Path="Trading.Application/Trading.Application.csproj" />
+    <Project Path="Trading.Domain/Trading.Domain.csproj" />
+    <Project Path="Trading.Infrastructure/Trading.Infrastructure.csproj" />
+  </Folder>
+</Solution>

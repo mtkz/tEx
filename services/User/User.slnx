@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/framework/">
+    <Project Path="../../framework/Tex.Framework/Tex.Framework.csproj" />
+  </Folder>
+  <Folder Name="/User/">
+    <Project Path="User.Api/User.Api.csproj" />
+    <Project Path="User.Application/User.Application.csproj" />
+    <Project Path="User.Domain/User.Domain.csproj" />
+    <Project Path="User.Infrastructure/User.Infrastructure.csproj" />
+  </Folder>
+</Solution>

@@ -2,7 +2,7 @@ using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using Tex.Shared;
+using Tex.Framework;
 using Tex.Wallet.Domain;
 
 namespace Tex.Wallet.Application;

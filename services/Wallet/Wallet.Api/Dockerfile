@@ -1,15 +1,15 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
-COPY Directory.Build.props ./
-COPY Shared/Shared.csproj Shared/
-COPY Wallet/Wallet.Domain/Wallet.Domain.csproj Wallet/Wallet.Domain/
-COPY Wallet/Wallet.Application/Wallet.Application.csproj Wallet/Wallet.Application/
-COPY Wallet/Wallet.Infrastructure/Wallet.Infrastructure.csproj Wallet/Wallet.Infrastructure/
-COPY Wallet/Wallet.Api/Wallet.Api.csproj Wallet/Wallet.Api/
-RUN dotnet restore Wallet/Wallet.Api/Wallet.Api.csproj
-COPY Shared/ Shared/
-COPY Wallet/ Wallet/
-RUN dotnet publish Wallet/Wallet.Api/Wallet.Api.csproj -c Release -o /app
+COPY services/Directory.Build.props services/
+COPY framework/Tex.Framework/Tex.Framework.csproj framework/Tex.Framework/
+COPY services/Wallet/Wallet.Domain/Wallet.Domain.csproj services/Wallet/Wallet.Domain/
+COPY services/Wallet/Wallet.Application/Wallet.Application.csproj services/Wallet/Wallet.Application/
+COPY services/Wallet/Wallet.Infrastructure/Wallet.Infrastructure.csproj services/Wallet/Wallet.Infrastructure/
+COPY services/Wallet/Wallet.Api/Wallet.Api.csproj services/Wallet/Wallet.Api/
+RUN dotnet restore services/Wallet/Wallet.Api/Wallet.Api.csproj
+COPY framework/ framework/
+COPY services/ services/
+RUN dotnet publish services/Wallet/Wallet.Api/Wallet.Api.csproj -c Release -o /app
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app

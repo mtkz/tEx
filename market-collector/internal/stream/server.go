@@ -24,6 +24,7 @@ func NewServer(addr string, hub *Hub, logger *slog.Logger) (*Server, error) {
 		logger = slog.Default()
 	}
 	mux := http.NewServeMux()
+	registerSwagger(mux)
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode(healthBody(hub))

@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using Tex.Shared;
+using Tex.Framework;
 using Tex.Trading.Application;
 using Tex.Trading.Domain;
 using Tex.Trading.Infrastructure;
@@ -38,7 +38,7 @@ builder.Services.AddScoped<OrderService>();
 builder.Services.AddScoped<OrderProcessor>();
 builder.Services.AddHostedService<OutboxWorker>();
 builder.Services.AddHostedService<SettlementWorker>();
-builder.Services.AddOpenApi();
+builder.Services.AddTexSwagger("tEx Trading API", "Markets, order book, orders and executions.");
 
 var origins = (config["CORS_ORIGINS"] ?? "http://localhost:5173,http://127.0.0.1:5173")
     .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -46,6 +46,7 @@ builder.Services.AddCors(options => options.AddPolicy("web", policy =>
     policy.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
 
 var app = builder.Build();
+app.UseTexSwagger();
 app.UseCors("web");
 app.UseWebSockets(new WebSocketOptions { KeepAliveInterval = TimeSpan.FromSeconds(25) });
 // The account socket authenticates with its first frame, so it runs before
@@ -69,8 +70,6 @@ app.MapGet("/healthz", async (TradingDbContext db, AccountHub hub, CancellationT
         ? Results.Ok(new { status = "ok", service = "trading-order", account_sockets = hub.ConnectionCount })
         : Results.Json(new { status = "degraded", service = "trading-order" }, statusCode: 503);
 });
-
-app.MapOpenApi();
 
 app.MapGet("/api/v1/markets", async (OrderService service, CancellationToken ct) => Results.Ok(await service.MarketsAsync(ct)));
 

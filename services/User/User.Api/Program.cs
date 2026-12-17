@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using Tex.Shared;
+using Tex.Framework;
 using Tex.User.Application;
 using Tex.User.Infrastructure;
 
@@ -10,7 +10,7 @@ builder.Services.AddDbContext<UserDbContext>(options => options.UseNpgsql(Databa
 builder.Services.AddScoped<IUserDbContext>(provider => provider.GetRequiredService<UserDbContext>());
 builder.Services.AddScoped<UserProfileService>();
 builder.Services.AddTexAuth(config);
-builder.Services.AddOpenApi();
+builder.Services.AddTexSwagger("tEx User API", "User profile and settings.");
 
 var origins = (config["CORS_ORIGINS"] ?? "http://localhost:5173,http://127.0.0.1:5173")
     .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -18,6 +18,7 @@ builder.Services.AddCors(options => options.AddPolicy("web", policy =>
     policy.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
 
 var app = builder.Build();
+app.UseTexSwagger();
 app.UseCors("web");
 
 app.Use(async (context, next) =>
@@ -42,8 +43,6 @@ app.MapGet("/healthz", async (UserDbContext db, CancellationToken ct) =>
         ? Results.Ok(new { status = "ok", service = "user" })
         : Results.Json(new { status = "degraded", service = "user" }, statusCode: 503);
 });
-
-app.MapOpenApi();
 
 var users = app.MapGroup("/api/v1/users").RequireAuthorization();
 

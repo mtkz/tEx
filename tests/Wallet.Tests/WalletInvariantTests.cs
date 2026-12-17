@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
-using Tex.Shared;
+using Tex.Framework;
 using Tex.Wallet.Domain;
 using Tex.Wallet.Infrastructure;
 using Tex.Wallet.Application;

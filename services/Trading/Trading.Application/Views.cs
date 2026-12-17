@@ -1,4 +1,4 @@
-using Tex.Shared;
+using Tex.Framework;
 using Tex.Trading.Domain;
 
 namespace Tex.Trading.Application;

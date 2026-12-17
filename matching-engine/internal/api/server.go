@@ -27,6 +27,7 @@ func NewServer(addr string, eng *engine.Engine, token string, logger *slog.Logge
 		logger = slog.Default()
 	}
 	mux := http.NewServeMux()
+	registerSwagger(mux)
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
 		writeJSON(w, http.StatusOK, eng.Health())
 	})

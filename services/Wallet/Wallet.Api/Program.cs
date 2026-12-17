@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using Tex.Shared;
+using Tex.Framework;
 using Tex.Wallet.Application;
 using Tex.Wallet.Infrastructure;
 
@@ -11,7 +11,7 @@ builder.Services.AddScoped<IWalletDbContext>(provider => provider.GetRequiredSer
 builder.Services.AddScoped<WalletService>();
 builder.Services.AddTexAuth(config);
 builder.Services.AddSingleton(InternalOptions.Load(config));
-builder.Services.AddOpenApi();
+builder.Services.AddTexSwagger("tEx Wallet API", "Balances, ledger and internal reserve/release/settlement calls.");
 
 var origins = (config["CORS_ORIGINS"] ?? "http://localhost:5173,http://127.0.0.1:5173")
     .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -19,6 +19,7 @@ builder.Services.AddCors(options => options.AddPolicy("web", policy =>
     policy.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
 
 var app = builder.Build();
+app.UseTexSwagger();
 app.UseCors("web");
 
 app.Use(async (context, next) =>
@@ -43,8 +44,6 @@ app.MapGet("/healthz", async (WalletDbContext db, CancellationToken ct) =>
         ? Results.Ok(new { status = "ok", service = "wallet-ledger" })
         : Results.Json(new { status = "degraded", service = "wallet-ledger" }, statusCode: 503);
 });
-
-app.MapOpenApi();
 
 var wallet = app.MapGroup("/api/v1/wallet").RequireAuthorization();
 

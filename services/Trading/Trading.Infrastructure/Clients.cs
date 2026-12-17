@@ -2,7 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
-using Tex.Shared;
+using Tex.Framework;
 using Tex.Trading.Application;
 
 namespace Tex.Trading.Infrastructure;

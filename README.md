@@ -8,44 +8,51 @@ ledger services. The external Bybit book is reference data only.
 
 ```
 tEx/
+  framework/Tex.Framework/     .NET shared framework: JWT auth, Swagger, money helpers, API result helpers
   market-collector/            Go: external market data (preserved, extended)
   matching-engine/             Go: internal price-time matching engine
   services/
-    Shared/                    JWT auth, money helpers, API result helpers
-    Identity/                  .NET: Domain, Application, Infrastructure, Api
-    User/                      .NET: Domain, Application, Infrastructure, Api
-    Wallet/                    .NET: Domain, Application, Infrastructure, Api
-    Trading/                   .NET: Domain, Application, Infrastructure, Api
+    Identity/                  .NET: Domain, Application, Infrastructure, Api + Identity.slnx
+    User/                      .NET: Domain, Application, Infrastructure, Api + User.slnx
+    Wallet/                    .NET: Domain, Application, Infrastructure, Api + Wallet.slnx
+    Trading/                   .NET: Domain, Application, Infrastructure, Api + Trading.slnx
   infrastructure/postgres/init/  creates the separate `market` database
-  web/                         React + TypeScript + Vite exchange UI
+  web/                         React + TypeScript + Vite exchange UI (tEx only)
   tests/Wallet.Tests/          xUnit wallet/ledger invariant tests
   scripts/e2e.sh               end-to-end API test of the running stack
   docker-compose.yml
 ```
 
+Each backend section is an independent project. The .NET services have their
+own solution file (`services/<Name>/<Name>.slnx`) and reference the shared
+framework project `framework/Tex.Framework`. The Go services are standalone Go
+modules in their own folders. Every backend service serves Swagger UI at
+`/swagger` and its OpenAPI document at `/swagger/v1/swagger.json` (Go services:
+`/openapi.json`).
+
 ## 1. Services
 
-| Service | Stack | Port (host) | Database ownership |
-| --- | --- | --- | --- |
-| identity | .NET 10, EF Core | 8081 | schema `identity` |
-| user | .NET 10, EF Core | 8082 | schema `usr` |
-| wallet | .NET 10, EF Core | 8083 | schema `wallet` |
-| trading | .NET 10, EF Core | 8084 (+ `/ws/account`) | schema `trading` |
-| matching-engine | Go | 8091 | JSON snapshot on a volume |
-| market-collector | Go | 8090 (`/ws`, `/api/*`) | database `market` |
-| postgres | postgres:16 | 55432 | all of the above |
+| Service | Stack | Port (host) | Swagger | Database ownership |
+| --- | --- | --- | --- | --- |
+| identity | .NET 10, EF Core | 8081 | `/swagger` | schema `identity` |
+| user | .NET 10, EF Core | 8082 | `/swagger` | schema `usr` |
+| wallet | .NET 10, EF Core | 8083 | `/swagger` | schema `wallet` |
+| trading | .NET 10, EF Core | 8084 (+ `/ws/account`) | `/swagger` | schema `trading` |
+| matching-engine | Go | 8091 | `/swagger` | JSON snapshot on a volume |
+| market-collector | Go | 8090 (`/ws`, `/api/*`) | `/swagger` | database `market` |
+| postgres | postgres:16 | 55432 | — | all of the above |
 
 Each .NET service owns its schema. No service writes to another service's
 tables; they call each other over internal HTTP with `INTERNAL_TOKEN`.
 
-Every .NET service uses the same four projects:
+Every .NET service uses the same four projects plus the shared framework:
 
 | Project | Holds | May reference |
 | --- | --- | --- |
 | `*.Domain` | entities, value rules, ledger entry factory | nothing |
-| `*.Application` | use cases, DTOs, repository interfaces, domain exceptions | Domain, Shared |
-| `*.Infrastructure` | EF Core context, mappings, migrations, HTTP clients, workers | Application, Domain |
-| `*.Api` | minimal endpoints, CORS, auth wiring, error mapping | Application, Infrastructure |
+| `*.Application` | use cases, DTOs, repository interfaces, domain exceptions | Domain, Tex.Framework |
+| `*.Infrastructure` | EF Core context, mappings, migrations, HTTP clients, workers | Application, Domain, Tex.Framework |
+| `*.Api` | minimal endpoints, CORS, auth wiring, Swagger, error mapping | Application, Infrastructure, Tex.Framework |
 
 Dependency direction is one way only: Api -> Application -> Domain. Infrastructure
 implements the interfaces that Application declares, and nothing in Application
@@ -255,13 +262,24 @@ curl http://127.0.0.1:8090/healthz
 curl http://127.0.0.1:8091/healthz
 ```
 
-The frontend runs with Vite and proxies each API family to its service, so the
-browser sees one origin:
+The frontend is a standalone Vite app and proxies each API family to its
+service, so the browser sees one origin:
 
 ```bash
 cd web
 npm install
 npm run dev        # http://127.0.0.1:5173
+```
+
+Each team can build its section on its own:
+
+```bash
+dotnet build services/Wallet/Wallet.slnx
+dotnet build services/Trading/Trading.slnx
+dotnet build services/Identity/Identity.slnx
+dotnet build services/User/User.slnx
+(cd matching-engine && go build ./...)
+(cd market-collector && go build ./...)
 ```
 
 Running only PostgreSQL in Docker and the services with `dotnet run` also works;
@@ -283,7 +301,7 @@ the `market` database.
 | `WALLET_URL`, `MATCHING_ENGINE_URL`, `MARKET_DATA_URL` | trading | internal service addresses |
 | `ENGINE_ADDR`, `ENGINE_DATA_DIR` | matching-engine | listen address, snapshot directory |
 | `MC_PROVIDER`, `MC_SINKS`, `MC_DATABASE_URL`, `MC_PAIRS_FILE`, `MC_CANDLE_INTERVALS`, `MC_WS_ADDR`, `MC_BYBIT_WS_ENABLED` | collector | external data settings |
-| `VITE_API_BASE_URL`, `VITE_WS_URL`, `VITE_ACCOUNT_WS_URL` | web | optional endpoint overrides |
+| `VITE_API_BASE_URL`, `VITE_WS_URL`, `VITE_ACCOUNT_WS_URL` | web | optional endpoint overrides (Vite exposes `VITE_*` variables) |
 
 Never commit real credentials. Replace the development `JWT_KEY` and
 `INTERNAL_TOKEN` anywhere outside local development.

@@ -21,8 +21,8 @@ services:
 
   identity:
     build:
-      context: ./services
-      dockerfile: Identity/Identity.Api/Dockerfile
+      context: .
+      dockerfile: services/Identity/Identity.Api/Dockerfile
     restart: unless-stopped
     environment:
       ASPNETCORE_ENVIRONMENT: Development
@@ -41,8 +41,8 @@ services:
 
   user:
     build:
-      context: ./services
-      dockerfile: User/User.Api/Dockerfile
+      context: .
+      dockerfile: services/User/User.Api/Dockerfile
     restart: unless-stopped
     environment:
       ASPNETCORE_ENVIRONMENT: Development
@@ -58,8 +58,8 @@ services:
 
   wallet:
     build:
-      context: ./services
-      dockerfile: Wallet/Wallet.Api/Dockerfile
+      context: .
+      dockerfile: services/Wallet/Wallet.Api/Dockerfile
     restart: unless-stopped
     environment:
       ASPNETCORE_ENVIRONMENT: Development
@@ -89,8 +89,8 @@ services:
 
   trading-order:
     build:
-      context: ./services
-      dockerfile: Trading/Trading.Api/Dockerfile
+      context: .
+      dockerfile: services/Trading/Trading.Api/Dockerfile
     restart: unless-stopped
     environment:
       ASPNETCORE_ENVIRONMENT: Development

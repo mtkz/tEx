@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Tex.Identity.Domain;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using Tex.Shared;
+using Tex.Framework;
 
 namespace Tex.Identity.Application;
 

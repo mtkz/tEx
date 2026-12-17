@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Tex.Identity.Application;
 using Tex.Identity.Domain;
 using Tex.Identity.Infrastructure;
-using Tex.Shared;
+using Tex.Framework;
 
 const string RefreshCookieName = "tex_refresh";
 
@@ -18,7 +18,7 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddSingleton<IPasswordHasher<UserAccount>, PasswordHasher<UserAccount>>();
 builder.Services.AddTexAuth(config);
 builder.Services.AddSingleton(InternalOptions.Load(config));
-builder.Services.AddOpenApi();
+builder.Services.AddTexSwagger("tEx Identity API", "Registration, login, refresh rotation and the current user.");
 
 var origins = (config["CORS_ORIGINS"] ?? "http://localhost:5173,http://127.0.0.1:5173")
     .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -41,6 +41,7 @@ builder.Services.AddRateLimiter(options =>
 });
 
 var app = builder.Build();
+app.UseTexSwagger();
 app.UseCors("web");
 app.UseRateLimiter();
 
@@ -69,8 +70,6 @@ app.MapGet("/healthz", async (IdentityDbContext db, CancellationToken ct) =>
         ? Results.Ok(new { status = "ok", service = "identity" })
         : Results.Json(new { status = "degraded", service = "identity" }, statusCode: 503);
 });
-
-app.MapOpenApi();
 
 var auth = app.MapGroup("/api/v1/auth").RequireRateLimiting("auth");
 

@@ -4,7 +4,7 @@ using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Channels;
-using Tex.Shared;
+using Tex.Framework;
 using Tex.Trading.Application;
 
 namespace Tex.Trading.Infrastructure;

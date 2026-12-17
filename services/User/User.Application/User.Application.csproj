@@ -5,7 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../User.Domain/User.Domain.csproj" />
-    <ProjectReference Include="../../Shared/Shared.csproj" />
+    <ProjectReference Include="../../../framework/Tex.Framework/Tex.Framework.csproj" />
   </ItemGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
